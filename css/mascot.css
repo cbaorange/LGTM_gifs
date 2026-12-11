@@ -1,0 +1,118 @@
+.mascot {
+  --mascot-size: 54px;
+  anchor-name: --mascot-home;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--mascot-size);
+  aspect-ratio: 1;
+}
+
+.mascot-person {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 75%;
+}
+
+.mascot-return-area {
+  --mascot-return-radius: 100px;
+  position: absolute;
+  position-anchor: --mascot-home;
+  top: anchor(center);
+  left: anchor(center);
+  translate: -50% -50%;
+  width: calc(2 * var(--mascot-return-radius));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /*background-color: #ff000033;*/
+  pointer-events: none;
+}
+
+@media (any-hover: hover) {
+  .mascot-return-area {
+    pointer-events: auto;
+  }
+}
+
+.mascot-head,
+.mascot-body,
+.mascot-gif {
+  background-color: var(--color-text-green);
+}
+
+.mascot-head {
+  position: relative;
+  width: 65%;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.mascot-eye {
+  position: absolute;
+  top: 42%;
+  width: 21%;
+  height: 15%;
+  box-sizing: border-box;
+  border: calc(var(--mascot-size) * 0.03) solid var(--color-gray-light);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.mascot-eye-left {
+  left: 40%;
+}
+
+.mascot-eye-right {
+  left: 69%;
+  width: 18%;
+}
+
+.mascot-person.is-facing-left .mascot-head {
+  transform: scaleX(-1);
+}
+
+.mascot-person:is([data-eyes="dot"], [data-eyes="bar"]) .mascot-eye {
+  top: 49.5%;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--color-gray-light);
+}
+
+.mascot-person[data-eyes="dot"] .mascot-eye {
+  width: 12%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-left: 4%;
+}
+
+.mascot-person[data-eyes="bar"] .mascot-eye {
+  height: calc(var(--mascot-size) * 0.03);
+}
+
+.mascot-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 47%;
+  border-radius: 45% 45% 0 0 / 50% 50% 0 0;
+}
+
+.mascot-gif {
+  --gif-border-width: calc(var(--mascot-size) * 0.05);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: 51%;
+  height: calc(38% - var(--gif-border-width));
+  border: var(--gif-border-width) solid var(--color-gray-light);
+  border-bottom: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-light);
+  font: 700 calc(var(--mascot-size) * 0.2) / 1 system-ui, sans-serif;
+}

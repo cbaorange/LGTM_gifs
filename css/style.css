@@ -1,0 +1,26 @@
+@import url("./header.css");
+@import url("./site-guide-inline.css");
+@import url("./site-guide-page.css");
+@import url("./mascot.css");
+
+:root {
+  --color-white: #f0f0f0;
+  --color-gray-light: #eaeaea;
+  --color-gray-dark: #c0c0c0;
+  --color-text-gray: #666666;
+  --color-text-black: #303030;
+  --color-text-green: #8daa3e;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-white);
+}
+
+.link{
+  text-decoration:  underline;
+}
+
+.link:hover{
+  color: var(--color-text-green);
+}
