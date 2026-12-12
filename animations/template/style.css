@@ -1,0 +1,16 @@
+body.gif-workspace {
+  margin: 0;
+  background-color: #303030;
+}
+
+.shared-field {
+  box-sizing: border-box;
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.field {
+  background-color: #ffffff;
+}

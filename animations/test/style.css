@@ -1,0 +1,49 @@
+.field {
+  background-color: #ffffff;
+}
+
+.test-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  height: 100%;
+  margin: 0;
+  color: #203842;
+  font: 800 220px / 1 system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.test-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  background-color: #0c6854;
+  animation: test-check-bounce 1600ms ease-in-out infinite;
+}
+
+.test-check::before {
+  content: "";
+  width: 54px;
+  height: 96px;
+  border: solid #fff;
+  border-width: 0 22px 22px 0;
+  transform: translateY(-12px) rotate(45deg);
+}
+
+@keyframes test-check-bounce {
+  0%, 68%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  26% {
+    transform: translateY(-56px) scale(1.1);
+  }
+
+  50% {
+    transform: translateY(8px) scale(1.02, 0.94);
+  }
+}
