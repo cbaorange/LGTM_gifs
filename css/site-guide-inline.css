@@ -4,9 +4,10 @@
   width: max-content;
   margin-inline: auto;
   justify-content: center;
-  padding-block: 50px;
+  padding-block: 100px 123px;
   row-gap: 25px; /*ヘッダーとコンテンツとの空間確保*/
   column-gap: 40px;
+
 }
 
 .site-guide-text {
@@ -32,6 +33,7 @@
   /*widthはsite-guide-inlineのgrid-template-columnsで決める*/
   background-color: var(--color-gray-dark);
   border-radius: 1px;
+  transform: translateY(10px);
 }
 
 .site-guide-links {

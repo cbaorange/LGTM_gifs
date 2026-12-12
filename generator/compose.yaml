@@ -1,0 +1,40 @@
+name: lgtm-gifs
+
+services:
+  generator:
+    build: .
+    image: lgtm-gifs-generator:local
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    network_mode: none
+    shm_size: 256m
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: ../animations
+        target: /app/animations
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./scripts
+        target: /app/scripts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./frames
+        target: /app/frames
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../images/gifs
+        target: /app/images
+        bind:
+          create_host_path: false
+    command: ["node", "scripts/smoke.mjs"]

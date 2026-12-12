@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>GIF smoke test</title>
+<style>
+  body {
+    background: #d7edff;
+    color: #20384e;
+    font: 700 24px sans-serif;
+    margin: 24px;
+  }
+
+  body[data-frame="2"] {
+    background: #dbf6d5;
+  }
+</style>
+<p id="label">Frame 1</p>
+<script>
+  function showSecondFrame() {
+    document.body.dataset.frame = '2';
+    document.querySelector('#label').textContent = 'Frame 2';
+  }
+</script>
+</html>

@@ -2,6 +2,7 @@
 @import url("./site-guide-inline.css");
 @import url("./site-guide-page.css");
 @import url("./mascot.css");
+@import url("./gif-gallery.css");
 
 :root {
   --color-white: #f0f0f0;
@@ -10,6 +11,10 @@
   --color-text-gray: #666666;
   --color-text-black: #303030;
   --color-text-green: #8daa3e;
+
+  /*もう使わない。いつか消す*/
+  /*--site-guide-spacing: 100px;*/
+  /*--gallery-spacing: 65px;*/
 }
 
 body {

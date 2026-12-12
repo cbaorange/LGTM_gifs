@@ -7,6 +7,7 @@
   <title>チーム開発で活きる! LGTM画像</title>
   <link rel="stylesheet" href="./css/style.css">
   <script src="./mascot.js" defer></script>
+  <script src="./gif-gallery.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -59,7 +60,58 @@
     </div>
   </section>
 
+  <span id="gif-copy-description" hidden>GIF画像のURLをクリップボードにコピー</span>
+  <div id="gif-copy-status" class="gif-gallery-status" role="status" aria-atomic="true"></div>
 
+  <section class="gif-gallery" aria-label="LGTM GIFサンプル">
+    <!--おすすめ-->
 
+    <!--新着gif挿入箇所-->
+
+    <!--対応するワークスペースのファイル名（例：w1-tapioca）をhtmlのコメントで書く-->
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-test.gif" alt="LGTMの横で緑のチェックマークが弾む" width="1980" height="600">
+      </span>
+      <span class="gif-gallery-title">■ 撮影テスト</span>
+    </button>
+
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-lime.gif" alt="黄緑のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ ライム</span>
+    </button>
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-blue.gif" alt="水色のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ ブルー</span>
+    </button>
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-peach.gif" alt="桃色のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ ピーチ</span>
+    </button>
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-lavender.gif" alt="薄紫のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ ラベンダー</span>
+    </button>
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-mint.gif" alt="ミント色のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ ミント</span>
+    </button>
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/lgtm-yellow.gif" alt="黄色のLGTM。チェックマークが弾む" width="1320" height="400">
+      </span>
+      <span class="gif-gallery-title">■ イエロー</span>
+    </button>
+  </section>
 </body>
 </html>
