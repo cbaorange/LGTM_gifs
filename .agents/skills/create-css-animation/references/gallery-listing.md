@@ -4,9 +4,22 @@
 
 ## index.htmlへの登録
 
-1. ユーザーが掲載を承認した版の検証済みGIFを使う。保存名は [制作番号とファイル名](naming.md) に従う。
-2. `index.html` の `section.gif-gallery` に、既存の `.gif-gallery-item` ボタンと同じ構造で1作品につき1件登録する。`type="button"`、`aria-describedby="gif-copy-description"`、`.gif-gallery-image`、`.gif-gallery-title` を使う。
-3. `img` の `src` は `./images/gifs/<作品名>.gif` とし、実ファイルと大文字・小文字まで一致させる。`alt` に絵と動きの内容を書き、`width` と `height` はGIFの実寸を記入する。既存の `gif-gallery.js` が `img.src` から絶対URLをコピーするため、コピー専用URLの追加は不要。
+初回は [共通コマンドのセットアップ](../../capture-gif/references/capture.md#コマンド) を済ませる。
+
+1. ユーザーが掲載を承認した版を使う。保存名は [制作番号とファイル名](naming.md) に従う。
+2. 撮影から登録まで一括で行うには、次のコマンドを1回実行する。すでに撮影済みのGIFを登録する場合は `capture-and-register` を `register` に替える。
+
+   ```sh
+   generator/bin/gif capture-and-register w1_tapioca --title 'タピオカ' --alt 'タピオカの粒が弾む'
+   ```
+
+3. コマンドはGIFを検証し、`section.gif-gallery` 内の `<!--新着gif挿入箇所-->` の直下に `<!-- w1_tapioca -->` のようなワークスペース名のコメントとカードを追加する。おすすめはマーカーの上に置き、新着はマーカーの直下から新しい順に並ぶ。
+4. カードは既存のボタン構造を使う。コマンドが `./images/gifs/<作品名>.gif` と実ファイルの幅・高さを設定し、入力したタイトルと代替テキストをHTMLとしてエスケープする。
+
+## 登録の再開と寸法の更新
+
+- GIFが保存された後に `index.html` の更新が失敗した場合は、残ったGIFが承認済みの版であることを確認する。元の `capture-and-register` コマンドに `--resume` を付けるか、`register` を使って、検証と登録だけを再開する。
+- 承認済みの `capture --replace` で登録済みGIFの解像度を変えた場合は、`generator/bin/gif register <作品名> --update-dimensions` で、既存カードの幅と高さをGIFに合わせる。カードの表示名、代替テキスト、掲載順はそのまま使う。
 
 ## ローカル検証とpush
 

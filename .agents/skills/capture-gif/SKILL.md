@@ -5,4 +5,4 @@ description: このリポジトリで制作画面の撮影・再撮影やGIF生�
 
 # 撮影とGIF生成
 
-撮影・再撮影またはGIF生成を行う場合は、作業開始前に [references/capture.md](references/capture.md) を読む。
+撮影・再撮影・GIF生成では、[撮影手順](references/capture.md) を読み、共通コマンドを使う。
