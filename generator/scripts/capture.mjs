@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { link, mkdtemp, readFile, realpath, rename, rm } from 'node:fs/promises';
+import { link, mkdtemp, readFile, realpath, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -129,13 +129,18 @@ async function verifyGif(browser, path, settings) {
 
 async function main() {
   const [action, name, option] = process.argv.slice(2);
-  if (!['capture', 'verify'].includes(action) || !/^w[0-9]+[A-Z]*_[a-z0-9-]+$/.test(name) ||
+  if (!['capture', 'verify'].includes(action) || !name || name === '.' || name === '..' || /[/\\\p{Cc}]/u.test(name) ||
       (option && (action !== 'capture' || option !== '--replace'))) {
     throw new Error('Usage: capture.mjs capture|verify WORKSPACE [--replace]');
   }
   const workspace = join('/app/animations', name);
-  if (await realpath(workspace) !== workspace) throw new Error('The workspace must be a directory under animations/.');
+  if (await realpath(workspace) !== workspace || !(await stat(workspace)).isDirectory()) {
+    throw new Error('The workspace must be a directory under animations/.');
+  }
   const settings = await settingsFor(workspace);
+  if (action === 'capture' && !(await stat(join(workspace, 'workspace.html'))).isFile()) {
+    throw new Error('Expected a workspace.html file.');
+  }
   const asset = join('/app/images', `${name}.gif`);
   if (expectedFrameCount(settings) < 2) throw new Error('Capture interval must include at least two frames.');
   if (action === 'capture' && option !== '--replace' && existsSync(asset)) {

@@ -2,7 +2,7 @@ require 'cgi'
 require 'optparse'
 
 NEW_GIF_MARKER = '<!--新着gif挿入箇所-->'
-HTML_RESPONSE = 'lgtm-gallery-html-v1'
+HTML_RESPONSE = 'lgtm-gallery-html-v2'
 HTML_TOKEN = %r{
   <!--.*?(?:-->|\z)
   | <(?<raw>script|style|textarea|title)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>.*?(?:</\k<raw>\s*>|\z)
@@ -61,7 +61,7 @@ end
 def insert_gallery_card(lines, marker, workspace, image_url, title, description)
   width, height = gif_dimensions(workspace)
   card = <<~HTML
-    <!-- #{workspace} -->
+    <!-- #{CGI.escapeHTML(workspace)} -->
     <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
       <span class="gif-gallery-image">
         <img src="#{image_url}" alt="#{CGI.escapeHTML(description)}" width="#{width}" height="#{height}">
@@ -99,6 +99,7 @@ parser = OptionParser.new do |opts|
       generator/bin/gif capture WORKSPACE [--replace]
       generator/bin/gif register WORKSPACE --title TITLE --alt DESCRIPTION
       generator/bin/gif register WORKSPACE --update-dimensions
+      generator/bin/gif measure WORKSPACE
   USAGE
   opts.on('--title TITLE') { |title| options[:title] = title.strip }
   opts.on('--alt DESCRIPTION') { |description| options[:description] = description.strip }
@@ -111,7 +112,9 @@ begin
   parser.parse!
   action, workspace = ARGV
   abort parser.to_s unless ARGV.size == 2 && %w[capture-and-register capture register].include?(action)
-  abort 'Specify a workspace such as w1_tapioca.' unless workspace.match?(/\Aw[0-9]+[A-Z]*_[a-z0-9-]+\z/)
+  if workspace.empty? || %w[. ..].include?(workspace) || workspace.match?(/[\/\\\p{Cc}]/)
+    abort 'Specify a single workspace directory name without separators or control characters.'
+  end
 
   if action == 'capture'
     abort parser.to_s if options.keys.any? { |key| key != :replace }
@@ -126,9 +129,12 @@ begin
       abort parser.to_s if options[:title] || options[:description]
     else
       abort parser.to_s if title.empty? || description.empty?
+      if [title, description].any? { |text| text.match?(/[\p{Cc}&&[^\t\n\r]]/) }
+        abort 'Title and alt text contain invalid HTML control characters.'
+      end
     end
     lines = $stdin.readlines
-    image_url = "./images/gifs/#{workspace}.gif"
+    image_url = "./images/gifs/#{CGI.escapeURIComponent(workspace)}.gif"
     marker, range = gallery_location(lines)
     gallery = lines[range].join
     images = gallery_images(gallery, image_url)
@@ -144,6 +150,7 @@ begin
       insert_gallery_card(lines, marker, workspace, image_url, title, description)
     end
     $stdout.puts HTML_RESPONSE
+    $stdout.puts workspace
     $stdout.write(html)
   end
 rescue OptionParser::ParseError, SystemCallError => error
