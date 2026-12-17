@@ -10,6 +10,7 @@
     'rain-opacity': rainOpacity,
     light: lowerLight,
     glyph: glyphColor,
+    'snow-font': snowFont,
   };
   for (const [key, value] of Object.entries(variables)) {
     document.body.style.setProperty('--' + key, value);
@@ -156,6 +157,10 @@
       const cell = document.createElement('span');
       previous = choices[Math.floor(random(x ?? fromM, elapsed, 'char') * choices.length)];
       cell.textContent = previous;
+      if (!/^[❄❅❆|]/u.test(previous)) {
+        cell.style.fontSize = nonSnowScale + 'em';
+        cell.style.lineHeight = size + 'px';
+      }
       column.append(cell);
       const duration = changeMinMs + random(x ?? fromM, elapsed, 'time') * (changeMaxMs - changeMinMs);
       cell.animate([{ opacity: 1 }, { opacity: 0 }], { delay: elapsed, duration: Math.min(duration, rainEndMs - elapsed), easing: 'steps(1, end)' });
