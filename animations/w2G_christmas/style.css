@@ -1,0 +1,31 @@
+body { margin: 0; background: var(--zenith); }
+.field {
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle var(--halo) at var(--mx) var(--my), var(--light), transparent 100%),
+    radial-gradient(ellipse at 75% 120%, var(--light), transparent 54%),
+    linear-gradient(var(--zenith) 4%, var(--horizon));
+}
+svg, .letters { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mc-field { mix-blend-mode: screen; opacity: .66; }
+#moon { fill: var(--moon); filter: drop-shadow(0 0 12px var(--moon)); }
+.letters div {
+  position: absolute;
+  color: var(--glyph);
+  text-shadow: 0 0 var(--glow) var(--light);
+  font: bold 1em/1 monospace;
+  text-align: center;
+  width: 1em;
+  margin-left: -.5em;
+}
+.letters span { position: absolute; inset: 0; opacity: 0; }
+.trim { fill: none; stroke: var(--gold); stroke-width: var(--trim-width); }
+#type {
+  font: 900 var(--title-size) "Arial Black", "DejaVu Sans", sans-serif;
+  letter-spacing: var(--title-spacing);
+  stroke-linejoin: round;
+}
+#decor { filter: drop-shadow(0 5px 4px var(--shadow)); }

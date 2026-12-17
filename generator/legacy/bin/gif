@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd -- "$(dirname -- "$0")/../.." && pwd)
+image='lgtm-gifs-ruby:local'
+
+run() {
+  docker run --rm -i --pull=never --init --network=none --read-only --cap-drop=ALL \
+    --security-opt=no-new-privileges --shm-size=256m --tmpfs /tmp --workdir /app \
+    --mount "type=bind,src=$repo/animations,dst=/app/animations,readonly" \
+    --mount "type=bind,src=$repo/generator/scripts,dst=/app/scripts,readonly" \
+    --mount "type=bind,src=$repo/generator/frames,dst=/app/frames" \
+    --mount "type=bind,src=$repo/images/gifs,dst=/app/images" \
+    "$image" ruby scripts/capture_and_register_gif.rb "$@"
+}
+
+measure() {
+  docker run --rm --pull=never --init --network=none --read-only --cap-drop=ALL \
+    --security-opt=no-new-privileges --shm-size=256m --tmpfs /tmp --workdir /app \
+    --mount "type=bind,src=$repo/generator/scripts,dst=/app/scripts,readonly" \
+    --mount "type=bind,src=$repo/animations,dst=/app/animations,readonly" \
+    --mount "type=bind,src=$repo/index.html,dst=/site/index.html,readonly" \
+    --mount "type=bind,src=$repo/css,dst=/site/css,readonly" \
+    --mount "type=bind,src=$repo/images,dst=/site/images,readonly" \
+    --mount "type=bind,src=$repo/mascot.js,dst=/site/mascot.js,readonly" \
+    --mount "type=bind,src=$repo/gif-gallery.js,dst=/site/gif-gallery.js,readonly" \
+    "$image" node scripts/measure-playback.mjs "$1"
+}
+
+if [[ ${1:-} == measure ]]; then
+  [[ $# == 2 ]] || { printf 'Usage: generator/bin/gif measure WORKSPACE\n' >&2; exit 2; }
+  measure "$2"
+  exit
+fi
+
+expects_value=0
+for argument in "$@"; do
+  if (( expects_value )); then
+    expects_value=0
+    continue
+  fi
+  case "$argument" in
+    --) break ;;
+    --title|--alt) expects_value=1 ;;
+    -h|--help) run --help; exit ;;
+  esac
+done
+
+if [[ ${1:-} == setup ]]; then
+  [[ $# == 1 ]] || exit 2
+  exec docker build --tag "$image" --file "$repo/generator/Dockerfile.ruby" "$repo/generator"
+fi
+
+case ${1:-} in
+  capture|capture-and-register|register)
+    lock="$repo/.gif-operation.lock"
+    mkdir "$lock" || { printf 'Could not acquire the GIF operation lock.\n' >&2; exit 1; }
+    cleanup() {
+      rm -f -- "$lock/original.html" "$lock/updated.html" "$lock/response"
+      rmdir -- "$lock"
+    }
+    trap cleanup EXIT
+    ;;
+esac
+
+case ${1:-} in
+  capture-and-register|register)
+    index="$repo/index.html"
+    [[ -f $index && ! -L $index ]] || { printf 'index.html must be a regular file.\n' >&2; exit 1; }
+    cp -p -- "$index" "$lock/original.html"
+    cp -p -- "$index" "$lock/updated.html"
+    run "$@" < "$lock/original.html" > "$lock/response"
+    {
+      if ! IFS= read -r response || [[ $response != lgtm-gallery-html-v2 ]] ||
+         ! IFS= read -r workspace || [[ -z $workspace ]]; then
+        printf 'Registration did not return updated gallery HTML.\n' >&2
+        exit 1
+      fi
+      cat > "$lock/updated.html"
+    } < "$lock/response"
+    cmp -s -- "$index" "$lock/original.html" || { printf 'index.html changed during registration.\n' >&2; exit 1; }
+    mv -f -- "$lock/updated.html" "$index"
+    printf 'Registered %s in index.html.\n' "$workspace"
+    measure "$workspace" || printf '掲載済み。再生計測のみ失敗しました。\n' >&2
+    ;;
+  *) run "$@" ;;
+esac

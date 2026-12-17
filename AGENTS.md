@@ -1,23 +1,18 @@
 # LGTM GIFs
 
-1つのCSSアニメーションを作るためのHTML・CSS・JS・素材などをまとめたファイル一式を「ワークスペース」と呼ぶ。
+`animations/<作品名>/` にまとめた1作品分のファイル一式を「ワークスペース」と呼ぶ。
 
-## 依頼に応じて読むスキル
+- CSSアニメーションの制作・変更前に [制作・命名規則](.agents/knowledge/workspace.md) を読む。
+- 制作・変更後（撮影不要の指定を除く）、撮影・再撮影・設定変更には [capture-gif](.agents/skills/capture-gif/SKILL.md) を使う。
+- 「合格」「掲載して」、差し替え・掲載再開・再計測には [publish-gif](.agents/skills/publish-gif/SKILL.md) を使う。撮影から掲載まで明示されたら両方を順に行う。
 
-- CSSアニメーションの制作・変更・独立点検は [create-css-animation](.agents/skills/create-css-animation/SKILL.md) を使う。
-- 「撮影して」「再撮影して」「GIFにして」などの依頼は、原則として [register-gif](.agents/skills/register-gif/SKILL.md) で `index.html` への掲載とローカル確認まで行い、コミット・pushはしない。撮影済みGIFの登録、登録の再開、登録済みカードの寸法更新もこのスキルで扱う。
-- 「撮影だけ」「掲載しないで」など掲載を除外した依頼、撮影条件の変更だけ、既存GIFの検証だけの依頼は [capture-gif](.agents/skills/capture-gif/SKILL.md) を使う。
+## GIF操作
 
-## 共通ルール
+- 作品名は既存のディレクトリ名をそのまま使う。対象作品・版が曖昧なら確認する。コミット・pushは明示された操作のみ行う。
+- リポジトリ直下で [gif-flow](generator/bin/gif-flow) を使う（Python 3.7以上、Docker）。初回と [Rubyのバージョン](generator/Dockerfile.ruby) 変更時は `lgtm-gifs-generator:local` を用意し、`generator/bin/gif-flow setup` を実行する。
 
-- `generator/bin/gif` では、手順書に記載された正式なオプション名を使う。
-- 新しいルールが既存のシステムやスキルと衝突し、どちらかを変更する必要がある場合は、衝突箇所と選択肢を示して変更前にユーザーに確認する。回答を待つ間も、衝突に関係しない作業は続ける。
+## 再発防止
 
-## index.htmlの編集
+⛑️ は過去の失敗に基づく再発防止ルール。記録やユーザーの説明を根拠に自動で付け、移動・統合でも残す。削除・緩和の前に対象と変更案を示してユーザーに確認する。
 
-- `index.html` では、配置位置に関わらず、`title-`、`style-`、`script-`、`textarea-` で始まる名前のカスタム要素の使用を禁止する。
-- ギャラリー周辺のHTML構造を変えたときは、一時コピーで登録コマンドを実行し、新着マーカー直下にカードが追加されることを確認する。
-
-## エージェント指示の点検
-
-指示やスキルを変更・レビューするときは、[依頼例と期待結果](.agents/knowledge/instruction-test-cases.md) から影響するケースを確認する。
+- ⛑️ `index.html` 全体で、`title-`、`style-`、`script-`、`textarea-` で始まるカスタム要素を使わない。

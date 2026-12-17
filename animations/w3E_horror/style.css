@@ -1,0 +1,84 @@
+body.gif-workspace {
+  margin: 0;
+  background-color: #303030;
+}
+
+.shared-field {
+  box-sizing: border-box;
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.picture {
+  background: var(--paper);
+}
+
+.opening {
+  background: var(--dark);
+}
+
+.picture, .opening, .scenery, .title, .noise, .scanlines, .flash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.noise i {
+  position: absolute;
+}
+
+.noise i {
+  background: var(--ink);
+  top: 0;
+  height: 100%;
+}
+
+.flash {
+  opacity: 0;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom, #080403 0 var(--scanline-thickness),
+    transparent var(--scanline-thickness) var(--scanline-pitch)
+  );
+  opacity: var(--scanline-opacity);
+  pointer-events: none;
+}
+
+.scenery {
+  background: radial-gradient(ellipse 77% 90%, transparent 34%, var(--water-shadow) 100%);
+}
+
+.mirror {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--mirror-width);
+  height: var(--mirror-height);
+  box-sizing: border-box;
+  border: 3px solid var(--water-glint);
+  border-radius: 50%;
+  background:
+    linear-gradient(172deg, transparent 36%, #bfd4bf4a 46%, transparent 49% 56%, #bfd4bf24 59%, transparent 66%),
+    radial-gradient(ellipse, #86a6895c, var(--water-shadow) 94%);
+  box-shadow: 0 0 0 12px var(--water-shadow), 0 0 0 14px #a49d78,
+    0 0 0 17px var(--water-shadow), 0 14px 48px #080d0bdd;
+}
+
+.ripple {
+  position: absolute;
+  inset: 2px;
+  border: 5px solid var(--water-glint);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--water-glint), inset 0 0 12px var(--water-shadow);
+}

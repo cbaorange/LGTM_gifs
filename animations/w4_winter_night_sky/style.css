@@ -1,0 +1,21 @@
+body { margin: 0; background: var(--zenith); }
+.field {
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse var(--radius-x) var(--radius-y) at var(--light-x) var(--light-y),
+    var(--light), transparent) var(--zenith);
+}
+svg, .letters, .title { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mc-field { mix-blend-mode: screen; opacity: var(--rain-opacity); }
+.letters { z-index: 1; }
+.letters div {
+  position: absolute;
+  color: var(--glyph);
+  font: normal 1em/1 monospace;
+  text-align: center;
+  width: 1em;
+  margin-left: -.5em;
+}
+.letters span { position: absolute; inset: 0; opacity: 0; }

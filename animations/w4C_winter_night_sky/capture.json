@@ -1,0 +1,9 @@
+{
+  "width": 957,
+  "height": 290,
+  "fps": 15,
+  "startMs": 0,
+  "endMs": 6000,
+  "maxColors": 96,
+  "dither": "none"
+}
