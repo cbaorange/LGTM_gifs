@@ -13,7 +13,7 @@ svg, .letters, .title { position: absolute; inset: 0; width: 100%; height: 100%;
 .letters div {
   position: absolute;
   color: var(--glyph);
-  font: normal 1em/1 monospace;
+  font: normal 1em/1 var(--snow-font);
   text-align: center;
   width: 1em;
   margin-left: -.5em;
