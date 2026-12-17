@@ -1,0 +1,74 @@
+body.gif-workspace {
+  margin: 0;
+  background-color: #303030;
+}
+
+.shared-field {
+  box-sizing: border-box;
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.picture {
+  background: var(--paper);
+}
+
+.opening {
+  background: var(--dark);
+}
+
+.picture, .opening, .scenery, .title, .noise, .scanlines, .flash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.splash, .splash i, .noise i {
+  position: absolute;
+}
+
+/* 濃い中心、かすれた放射状の筋、外側の飛沫を重ねる */
+.splash {
+  background: radial-gradient(ellipse 44% 35%, var(--deep), var(--red) 82%, transparent 83%);
+}
+
+.splash i {
+  background: var(--red);
+  border-radius: 65% 35% 46% 54% / 48% 55% 45% 52%;
+}
+
+.noise i {
+  background: var(--ink);
+  top: 0;
+  height: 100%;
+}
+
+.flash {
+  opacity: 0;
+}
+
+.splash::after {
+  content: "";
+  position: absolute;
+  inset: 14% 7%;
+  border-radius: 49% 37% 58% 35% / 35% 61% 38% 62%;
+  background: radial-gradient(ellipse at 38% 47%, var(--deep), var(--red) 68%);
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom, #080403 0 var(--scanline-thickness),
+    transparent var(--scanline-thickness) var(--scanline-pitch)
+  );
+  opacity: var(--scanline-opacity);
+  pointer-events: none;
+}

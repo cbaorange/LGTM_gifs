@@ -1,0 +1,140 @@
+body.gif-workspace {
+  margin: 0;
+  background-color: var(--background-color);
+}
+
+.shared-field {
+  width: var(--scene-width);
+  height: var(--scene-height);
+  position: relative;
+  overflow: hidden;
+}
+
+.tea {
+  position: absolute;
+  inset: 0;
+  animation: tea-rise var(--tea-rise-duration) both;
+}
+
+.tea--back {
+  color: var(--back-tea-color);
+}
+
+.tea--front {
+  color: var(--front-tea-color);
+}
+
+.wave {
+  position: absolute;
+  display: block;
+  fill: currentColor;
+  animation: wave-travel var(--wave-period) linear infinite;
+}
+
+@keyframes wave-travel {
+  from { transform: translateX(var(--wave-from)); }
+  to { transform: translateX(var(--wave-to)); }
+}
+
+.pearl-motion,
+.pearl,
+.title-motion,
+.title-label {
+  position: absolute;
+}
+
+.pearl-motion {
+  left: var(--start-x);
+  top: var(--start-y);
+  animation:
+    pearl-glide var(--rise-duration) var(--glide-easing) var(--rise-delay) both,
+    pearl-drift var(--sink-duration) linear var(--sink-delay) forwards;
+}
+
+.pearl {
+  top: 0;
+  left: 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  margin: calc(var(--diameter) / -2);
+  opacity: var(--opacity);
+  background: radial-gradient(
+    circle closest-side,
+    var(--tapioca-color) calc(100% - var(--edge-blur)),
+    transparent 100%
+  );
+  animation:
+    pearl-rise var(--rise-duration) var(--rise-delay) both,
+    pearl-sink var(--sink-duration) linear var(--sink-delay) forwards;
+}
+
+@keyframes pearl-glide {
+  from { translate: 0; }
+  to { translate: var(--glide-distance) 0; }
+}
+
+@keyframes pearl-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--drift-distance)); }
+}
+
+@keyframes pearl-sink {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--sink-distance)); }
+}
+
+.title-motion {
+  left: 50%;
+  top: var(--start-y);
+  animation: title-rise var(--rise-duration) var(--rise-delay) both;
+}
+
+.title-label {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  color: var(--tapioca-color);
+  font-family: var(--title-font);
+  font-size: var(--title-size);
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: var(--title-stroke) var(--front-tea-color);
+  paint-order: stroke fill;
+}
+
+/* 上昇完了後に波の谷のアンチエイリアスから奥の色が透けるのを防ぐ。 */
+.tea--front .wave {
+  animation: wave-travel var(--wave-period) linear infinite,
+    fill-surface 0s var(--tea-rise-duration) forwards;
+}
+
+@keyframes fill-surface {
+  to { background-color: var(--front-tea-color); }
+}
+
+.title-label {
+  display: flex;
+  color: var(--letter-color);
+  -webkit-text-stroke-color: var(--letter-outline-color);
+  filter: drop-shadow(0 13px 0 #d97f8b);
+}
+
+.title-label span {
+  animation: letter-bounce var(--letter-duration) ease var(--letter-delay) both;
+}
+
+@keyframes letter-bounce {
+  from, to { transform: none; }
+  35% { transform: translateY(var(--letter-bounce-height)) scale(.93, 1.12); }
+  65% { transform: scale(1.08, .91); }
+}
+
+.pearl::after {
+  content: "";
+  position: absolute;
+  inset: 18% 56% 62% 20%;
+  border: 3px solid transparent;
+  border-top-color: var(--pearl-shine-color);
+  border-radius: 50%;
+  rotate: -35deg;
+}

@@ -8,7 +8,7 @@
   function createLayer(settings, layer, width, height) {
     checkRange(layer.minStartOffset, layer.maxStartOffset, '再生開始位置');
     checkRange(layer.minCycleDuration, layer.maxCycleDuration, '周期');
-    const stride = (settings.fontSize + settings.columnGap) * layer.scale;
+    const stride = settings.fontSize * (1 + settings.columnGapRatio) * layer.scale;
     layer.pitch = (settings.fontSize + settings.rowGap) * layer.scale;
     for (const value of [stride, layer.pitch, layer.stepDuration, layer.minCycleDuration]) {
       if (!Number.isFinite(value) || value <= 0) throw new Error('文字の間隔と周期は正の値にしてください');

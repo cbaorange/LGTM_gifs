@@ -1,0 +1,85 @@
+body.gif-workspace { margin: 0; }
+
+.field {
+  position: relative;
+  width: var(--scene-width);
+  height: var(--scene-height);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--background-dot) 0 4px, transparent 4.75px) 0 0 /
+    var(--dot-gap) var(--dot-gap) var(--background);
+}
+
+.pearls {
+  position: absolute;
+  inset: 0;
+}
+
+.pearl {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(ellipse at 29% 27%, var(--shine) 0 8%, transparent 10%),
+    radial-gradient(ellipse at 34% 24%, #fff3dd50 0 21%, transparent 23%),
+    var(--pearl);
+  box-shadow: inset 0 -7px 0 #462d2460;
+  animation:
+    roll-in var(--pearl-enter) cubic-bezier(.24, .68, .24, 1) var(--entry-delay) both,
+    hover var(--pearl-float) ease-in-out var(--float-delay) infinite;
+}
+
+@keyframes roll-in {
+  from { transform: translate(var(--enter-x), 95px) rotate(var(--enter-angle)); opacity: 0; }
+  37% { opacity: 1; }
+  62% { transform: translateY(var(--hop-height)) rotate(34deg); }
+  to { transform: none; }
+}
+
+@keyframes hover {
+  from, to { translate: -50% -50%; }
+  50% { translate: -50% calc(-50% + var(--hop-height) / 4); }
+}
+
+.label {
+  width: var(--label-width);
+  height: var(--label-height);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  position: relative;
+  border: var(--label-outline) solid var(--ink);
+  border-radius: 999px;
+  background: var(--label-color);
+  box-shadow: 0 17px 0 -1px var(--label-shadow), 0 23px 0 -1px var(--ink);
+  color: var(--ink);
+  font: 900 var(--title-size) / 1 var(--title-font);
+  animation: label-arrive var(--label-enter) ease-out var(--label-delay) both;
+}
+
+.label::before,
+.label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 23px;
+  height: 23px;
+  background: var(--label-shadow);
+  transform: translateY(-50%) rotate(45deg);
+  border-radius: 6px;
+}
+
+.label::before { left: 55px; }
+.label::after { right: 55px; }
+
+@keyframes label-arrive {
+  from { transform: scale(.32, .83) rotate(-12deg); opacity: 0; }
+  52% { transform: scale(1.045, .91) rotate(2deg); opacity: 1; }
+  77% { transform: scale(.99, 1.023) rotate(-.7deg); }
+  to { transform: none; opacity: 1; }
+}

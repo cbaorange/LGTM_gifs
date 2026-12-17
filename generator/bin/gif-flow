@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Capture review copies and publish only an explicitly selected revision."""
+import argparse
+import fcntl
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+GEN = Path(__file__).resolve().parents[1]
+ROOT = GEN.parent
+STAGING = GEN / 'staging'
+GALLERY = ROOT / 'images/gifs'
+INDEX = ROOT / 'index.html'
+IMAGE = 'lgtm-gifs-ruby:local'
+
+
+def docker(command, mounts, **kwargs):
+    args = ['docker', 'run', '--rm', '-i', '--pull=never', '--init', '--network=none',
+            '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges',
+            '--shm-size=256m', '--tmpfs', '/tmp', '--workdir', '/app']
+    for source, target, mode in [(GEN / 'scripts', '/app/scripts', 'ro'), *mounts]:
+        mount = f'type=bind,src={source},dst={target}'
+        args.extend(['--mount', mount + (',readonly' if mode == 'ro' else '')])
+    subprocess.run([*args, IMAGE, *command], check=True, **kwargs)
+
+
+def render(action, name, output):
+    mounts = [(ROOT / 'animations', '/app/animations', 'ro'),
+              (output, '/app/images', 'rw' if action == 'capture' else 'ro')]
+    if action == 'capture':
+        mounts.append((GEN / 'frames', '/app/frames', 'rw'))
+    docker(['node', 'scripts/stage-gif.mjs', action, name], mounts)
+
+
+def measure(name):
+    files = ['index.html', 'css', 'images', 'mascot.js', 'gif-gallery.js']
+    mounts = [(ROOT / item, '/site/' + item, 'ro') for item in files]
+    mounts.append((ROOT / 'animations', '/app/animations', 'ro'))
+    docker(['node', 'scripts/measure-playback.mjs', name], mounts)
+
+
+def digest(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f'Expected regular file: {path}')
+    result = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            result.update(block)
+    return result.digest()
+
+
+def source_hash(name):
+    folder = ROOT / 'animations' / name
+    if not folder.is_dir() or folder.resolve() != folder:
+        raise ValueError('Invalid workspace.')
+    result = hashlib.sha256(name.encode() + b'\0')
+    for path in sorted(folder.rglob('*')):
+        if path.is_symlink():
+            raise ValueError(f'Workspace contains a symbolic link: {path}')
+        if not path.is_dir():
+            result.update(str(path.relative_to(folder)).encode() + b'\0' + digest(path))
+    return result.digest()
+
+
+def revision(source, gif):
+    return hashlib.sha256(source + digest(gif)).hexdigest()
+
+
+def capture(name, folder, temp):
+    before = source_hash(name)
+    render('capture', name, temp)
+    if source_hash(name) != before:
+        raise ValueError('撮影中に作品が変更されました。再撮影してください。')
+    gif = temp / (name + '.gif')
+    version = revision(before, gif)
+    preview = folder / (version + '.gif')
+    gif.replace(preview)
+    print(f'Preview: {preview}\nRevision: {version}')
+
+
+def publish(args, folder, temp):
+    name = args.workspace
+    version = args.revision
+    if not re.fullmatch('[a-f0-9]{64}', version):
+        raise ValueError('Invalid revision.')
+    preview = folder / (version + '.gif')
+    target = GALLERY / (name + '.gif')
+    source = source_hash(name)
+    if revision(source, preview) != version:
+        raise ValueError('撮影後に作品・撮影設定・GIFが変わりました。再撮影して承認を得てください。')
+
+    # Verify a private copy. Docker never needs write access to the live gallery.
+    candidate = temp / target.name
+    shutil.copyfile(preview, candidate)
+    render('verify', name, temp)
+    original = digest(INDEX)
+    previous = digest(target) if os.path.lexists(target) else None
+    updated = temp / 'updated.html'
+    labels = [args.title, args.alt] if args.title is not None else []
+    with INDEX.open('rb') as stdin, updated.open('wb') as stdout:
+        docker(['ruby', 'scripts/gallery-card.rb', name, *labels],
+               [(temp, '/app/images', 'ro')], stdin=stdin, stdout=stdout)
+    if not updated.stat().st_size:
+        raise ValueError('No gallery HTML returned.')
+    shutil.copymode(INDEX, updated)
+    if revision(source_hash(name), candidate) != version or revision(source, preview) != version:
+        raise ValueError('掲載準備中に作品またはGIFが変わりました。')
+    backup = temp / 'previous.gif'
+    if previous is not None:
+        shutil.copy2(target, backup)
+        if digest(backup) != previous:
+            raise ValueError('掲載中のGIFが変更されました。')
+    if (digest(target) if os.path.lexists(target) else None) != previous or digest(INDEX) != original:
+        raise ValueError('掲載準備中にギャラリーが変更されました。')
+
+    # Both replacements are on the repository filesystem. Keep the preview until commit.
+    candidate.replace(target)
+    try:
+        updated.replace(INDEX)
+    except BaseException:
+        if previous is None:
+            target.unlink()
+        else:
+            backup.replace(target)
+        raise
+    print(f'掲載済み: {target}', flush=True)
+    try:
+        preview.unlink()
+    except OSError as error:
+        print(f'掲載済み。プレビューの削除のみ失敗: {error}', file=sys.stderr)
+    try:
+        measure(name)
+    except (OSError, subprocess.CalledProcessError):
+        print('掲載済み。再生計測のみ失敗しました。measure で再計測してください。', file=sys.stderr)
+        return 3
+
+
+def main():
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    commands = parser.add_subparsers(dest='action', required=True)
+    commands.add_parser('setup')
+    for action in ('capture', 'measure'):
+        commands.add_parser(action, allow_abbrev=False).add_argument('workspace')
+    sub = commands.add_parser('publish', allow_abbrev=False)
+    sub.add_argument('workspace')
+    sub.add_argument('--revision', required=True)
+    sub.add_argument('--title')
+    sub.add_argument('--alt')
+    args = parser.parse_args()
+    if args.action == 'setup':
+        subprocess.run(['docker', 'build', '--tag', IMAGE, '--file',
+                        str(GEN / 'Dockerfile.ruby'), str(GEN)], check=True)
+        return
+    name = args.workspace
+    if not name or name in ('.', '..') or re.search(r'[/\\\x00-\x1f\x7f-\x9f]', name):
+        parser.error('Specify one workspace directory name.')
+    if args.action == 'measure':
+        return measure(name)
+    if args.action == 'publish' and (args.title is None) != (args.alt is None):
+        parser.error('Specify both --title and --alt or neither.')
+    folder = STAGING / name
+    if folder.resolve() != folder or GALLERY.resolve() != GALLERY:
+        parser.error('Unexpected symbolic link in output directory.')
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=STAGING) as directory:
+        # Only this empty child is shared with the container's unprivileged user.
+        # The enclosing temporary directory remains private on the host.
+        temp = Path(directory) / 'output'
+        temp.mkdir()
+        temp.chmod(0o777)
+        if args.action == 'capture':
+            return capture(name, folder, temp)
+        # Serialise gallery changes across workspaces. A crashed process releases the lock.
+        with (STAGING / '.publish.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return publish(args, folder, temp)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

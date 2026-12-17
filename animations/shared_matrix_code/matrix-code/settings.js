@@ -4,8 +4,8 @@ window.MatrixCode = {
     seed: 42,
     duration: 8000, // この時刻までに発生する文字を配置。最後の残像は自然に消える。
     fontFamily: 'monospace',
-    fontSize: 22,
-    columnGap: 6, // 基準文字サイズに加える余白（px）
+    fontSize: 28.6,
+    columnGapRatio: 6 / 22, // 文字サイズに対する列間の余白の比率
     rowGap: 3,
 
     // layers で同名の項目を指定すると、そのレイヤーだけ上書きする。

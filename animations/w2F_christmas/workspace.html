@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>氷晶のオーロラ — Christmas LGTM</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./matrix-code/matrix-code.css">
+  <script defer src="./settings.js"></script>
+  <script defer src="./matrix-code/settings.js"></script>
+  <script defer src="./matrix-code/characters.js"></script>
+  <script defer src="./matrix-code/frequent-words.js"></script>
+  <script defer src="./matrix-code/character-generator.js"></script>
+  <script defer src="./matrix-code/matrix-rain.js"></script>
+  <script defer src="./matrix-code/matrix-code.js"></script>
+  <script defer src="./ribbon.js"></script>
+  <script defer src="./decorations.js"></script>
+  <script defer src="./animation.js"></script>
+</head>
+<body class="gif-workspace">
+  <main class="shared-field field" aria-label="GIF制作フィールド">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
+    <svg class="ribbon" viewBox="-990 0 1980 600" role="img" aria-label="LGTM">
+      <defs>
+        <linearGradient id="ribbon-face" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--ribbonLight)"/>
+          <stop offset=".47" stop-color="var(--ribbonRed)"/>
+          <stop offset="1" stop-color="var(--ribbonDark)"/>
+        </linearGradient>
+        <linearGradient id="ribbon-fold" x2=".85" y2="1">
+          <stop offset="0" stop-color="var(--ribbonDark)"/>
+          <stop offset="1" stop-color="var(--foldDark)"/>
+        </linearGradient>
+        <linearGradient id="ribbon-tail" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--foldDark)"/>
+          <stop offset=".58" stop-color="var(--tailDark)"/>
+          <stop offset="1" stop-color="var(--tailLight)"/>
+        </linearGradient>
+        <linearGradient id="gilding" x2=".24" y2="1">
+          <stop offset="0" stop-color="var(--goldHighlight)"/>
+          <stop offset=".32" stop-color="var(--gold)"/>
+          <stop offset=".59" stop-color="var(--goldHighlight)"/>
+          <stop offset=".63" stop-color="var(--goldShade)"/>
+          <stop offset="1" stop-color="var(--gold)"/>
+        </linearGradient>
+        <linearGradient id="sheen" x1="0" y1=".85" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--skyLight)" stop-opacity="0"/>
+          <stop offset=".5" stop-color="var(--goldHighlight)"/>
+          <stop offset="1" stop-color="var(--skyLight)" stop-opacity="0"/>
+        </linearGradient>
+        <path id="letter-arc"/>
+        <path id="face-outline"/>
+        <clipPath id="face-boundary"><use href="#face-outline"/></clipPath>
+      </defs>
+      <g id="ribbon-right">
+        <path class="tail"/>
+        <path class="trim tail-trim"/>
+        <path class="fold"/>
+      </g>
+      <use href="#ribbon-right" transform="scale(-1 1)"/>
+      <use class="ribbon-face" href="#face-outline"/>
+      <path class="ribbon-facet"/>
+      <g clip-path="url(#face-boundary)">
+        <path class="ribbon-sheen" d="M -510 -80 H -45 L -465 690 H -930 Z"/>
+      </g>
+      <path class="trim face-trim"/>
+      <path class="trim secondary-trim"/>
+      <text class="ribbon-title" aria-hidden="true"><textPath href="#letter-arc" startOffset="50%">LGTM</textPath></text>
+    </svg>
+    <div class="decorations" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

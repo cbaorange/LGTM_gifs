@@ -1,0 +1,31 @@
+body { margin: 0; background: var(--zenith); }
+.field {
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  background: var(--zenith);
+}
+svg, .letters { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-beams { fill: var(--light); }
+#sky-beam { fill-opacity: var(--beam-opacity); }
+#sky-beam-outer { fill-opacity: var(--outer-beam-opacity); }
+.mc-field { mix-blend-mode: screen; opacity: .66; }
+#moon { fill: var(--moon); }
+.letters div {
+  position: absolute;
+  color: var(--glyph);
+  text-shadow: 0 0 var(--glow) var(--light);
+  font: bold 1em/1 monospace;
+  text-align: center;
+  width: 1em;
+  margin-left: -.5em;
+}
+.letters span { position: absolute; inset: 0; opacity: 0; }
+.trim { fill: none; stroke: var(--gold); stroke-width: var(--trim-width); }
+#type {
+  font: 900 var(--title-size) "Arial Black", "DejaVu Sans", sans-serif;
+  letter-spacing: var(--title-spacing);
+  stroke-linejoin: round;
+}
+#decor { filter: drop-shadow(0 5px 4px var(--shadow)); }

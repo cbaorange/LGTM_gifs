@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Village LGTM</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./matrix-code/matrix-code.css">
+  <script defer src="./settings.js"></script>
+  <script defer src="./matrix-code/settings.js"></script>
+  <script defer src="./matrix-code/characters.js"></script>
+  <script defer src="./matrix-code/frequent-words.js"></script>
+  <script defer src="./matrix-code/character-generator.js"></script>
+  <script defer src="./matrix-code/matrix-rain.js"></script>
+  <script defer src="./matrix-code/matrix-code.js"></script>
+  <script src="./village.js" defer></script>
+  <script src="./ribbon.js" defer></script>
+  <script src="./animation.js" defer></script>
+</head>
+<body class="gif-workspace">
+  <main class="shared-field field" aria-label="GIF制作フィールド">
+    <svg class="sky" viewBox="0 0 1980 600" aria-hidden="true">
+      <defs>
+        <path id="spark" d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14"/>
+      </defs>
+      <g id="stars"></g>
+      <path id="moon"/>
+      <path d="M0 341 157 285 246 304 431 200 509 253 572 242 815 372 1122 365 1333 277 1419 304 1646 190 1721 239 1778 223 1980 313 V600 H0Z" fill="var(--ridge)"/>
+      <path d="M366 238 431 200 509 253 480 245 462 252 433 229 415 237 406 230 390 241Z M1553 235 1646 190 1721 239 1686 230 1664 239 1647 217 1624 232 1608 224Z" fill="var(--ridgeSnow)"/>
+      <path d="M0 354Q306 308 524 384T1034 380Q1301 327 1454 350T1980 370V600H0Z" fill="var(--hills)"/>
+    </svg>
+    <svg class="village" viewBox="0 0 1980 600" aria-hidden="true">
+      <defs>
+        <linearGradient id="lit-window" x2="0" y2="1">
+          <stop stop-color="var(--candle)"/><stop offset="1" stop-color="var(--ember)"/>
+        </linearGradient>
+        <linearGradient id="snow-bank" x2="0" y2="1">
+          <stop stop-color="var(--snow)"/><stop offset="1" stop-color="var(--streetShade)"/>
+        </linearGradient>
+        <radialGradient id="pool">
+          <stop stop-color="var(--candle)" stop-opacity=".8"/><stop offset="1" stop-color="var(--candle)" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="back-houses"></g>
+      <path class="street" d="M0 522Q294 496 506 517T991 526Q1274 527 1464 501T1980 511V600H0Z"/>
+      <g id="front-houses"></g>
+      <path class="street" d="M0 555Q371 574 681 561T1308 560Q1614 575 1980 547V600H0Z"/>
+      <path class="street-track" d="M0 586Q386 599 677 581T1307 577Q1660 594 1980 569"/>
+      <g id="lamps"></g>
+    </svg>
+    <div class="letters" aria-hidden="true"></div>
+    <svg class="ribbon" viewBox="-990 0 1980 600" role="img" aria-label="LGTM">
+      <defs>
+        <linearGradient id="satin"/>
+        <linearGradient id="shading" x2="0" y2="1"/>
+        <linearGradient id="tail"/>
+        <linearGradient id="foil" x1="0" y1="0" x2=".04" y2="1"/>
+        <linearGradient id="shine">
+          <stop stop-color="white" stop-opacity="0"/>
+          <stop offset=".5" stop-color="white" stop-opacity=".78"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="ruby" cx=".3" cy=".2" r=".8">
+          <stop stop-color="var(--moon)"/><stop offset=".28" stop-color="var(--berry)"/><stop offset="1" stop-color="var(--shadow)"/>
+        </radialGradient>
+        <path id="title-arc"/>
+        <text id="type" text-anchor="middle"><textPath href="#title-arc" startOffset="50%">LGTM</textPath></text>
+        <mask id="letters"><use href="#type" fill="white"/></mask>
+        <g id="sprig">
+          <path fill="var(--leaf)" d="M0 0 Q22 -9 25 -29 Q44 -19 59 -36 Q66 -21 109 0 H0"/>
+          <path fill="var(--leafShade)" d="M0 0 Q22 9 25 29 Q44 19 59 36 Q66 21 109 0 H0"/>
+          <path fill="var(--moon)" opacity=".65" d="M0 -2 L103 0 0 2"/>
+        </g>
+        <g id="holly">
+          <use href="#sprig" transform="rotate(-158)"/>
+          <use href="#sprig" transform="rotate(-98)"/>
+          <use href="#sprig" transform="rotate(-40) scale(.83)"/>
+          <g id="jewel" transform="translate(-33 22) rotate(-8)"></g>
+          <g fill="url(#ruby)" stroke="var(--shadow)">
+            <circle cx="4" cy="-21" r="15"/><circle cx="25" cy="-5" r="16"/><circle cy="7" r="17"/>
+          </g>
+        </g>
+      </defs>
+      <g id="ribbon-right">
+        <path class="tail" fill="url(#tail)"/>
+        <path class="trim tail-trim"/>
+        <path class="fold" fill="var(--fold)"/>
+      </g>
+      <use href="#ribbon-right" transform="scale(-1 1)"/>
+      <defs><path class="ribbon-face" id="face"/></defs>
+      <use href="#face" fill="url(#satin)"/>
+      <use href="#face" fill="url(#shading)" stroke="var(--moon)" stroke-opacity=".52" stroke-width="2"/>
+      <path class="trim face-trim" id="trim"/>
+      <use href="#trim" transform="translate(0 6)" opacity=".55" stroke-dasharray="3 6"/>
+      <use href="#type" y="9" fill="var(--shadow)" stroke="var(--shadow)" stroke-width="6"/>
+      <use href="#type" y="5" fill="var(--bronze)" stroke="var(--bronze)" stroke-width="4"/>
+      <use href="#type" fill="url(#foil)" stroke="var(--gold)" stroke-width="2"/>
+      <g mask="url(#letters)"><rect id="glint" x="-105" width="210" height="600" fill="url(#shine)"/></g>
+      <g id="decor"></g>
+    </svg>
+  </main>
+</body>
+</html>

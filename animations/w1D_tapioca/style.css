@@ -1,0 +1,98 @@
+body.gif-workspace { margin: 0; }
+
+.field {
+  width: var(--scene-width);
+  height: var(--scene-height);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 9% 96%, var(--disk) 0 22%, transparent 22.2%),
+    radial-gradient(ellipse at 91% 4%, var(--disk) 0 22%, transparent 22.2%),
+    var(--background);
+}
+
+.cups {
+  position: absolute;
+  inset: 0;
+}
+
+.cup {
+  position: absolute;
+  left: var(--cup-x);
+  top: var(--cup-y);
+  width: var(--cup-width);
+  height: var(--cup-height);
+  translate: -50% -50%;
+  animation: cup-toast var(--cup-enter) ease-in-out var(--cup-delay) both;
+}
+
+@keyframes cup-toast {
+  from { transform: translateY(var(--cup-enter-distance)) rotate(0deg); }
+  65% { transform: translateY(-25px) rotate(calc(var(--cup-angle) * 1.27)); }
+  84% { transform: translateY(7px) rotate(calc(var(--cup-angle) * .89)); }
+  to { transform: rotate(var(--cup-angle)); }
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  border: 8px solid var(--ink);
+  border-radius: 14% 14% 26% 26% / 12% 12% 37% 37%;
+  background: linear-gradient(var(--outline) 0 16%, var(--tea) 16%);
+  box-shadow: inset 12px 0 0 #ffffff59, 0 12px 0 #43294b29;
+  overflow: hidden;
+}
+
+.lid {
+  position: absolute;
+  top: -9px;
+  left: -5%;
+  width: 110%;
+  height: 32px;
+  box-sizing: border-box;
+  border: 8px solid var(--ink);
+  border-radius: 18px;
+  background: var(--outline);
+}
+
+.straw {
+  position: absolute;
+  top: -132px;
+  left: 49%;
+  width: 34px;
+  height: 152px;
+  border: 7px solid var(--ink);
+  border-radius: 14px 14px 0 0;
+  rotate: -12deg;
+  background: repeating-linear-gradient(-36deg, var(--outline) 0 15px, var(--straw) 15px 33px);
+}
+
+.pearl {
+  position: absolute;
+  left: var(--pearl-x);
+  top: var(--pearl-y);
+  width: var(--pearl-diameter);
+  height: var(--pearl-diameter);
+  margin: calc(var(--pearl-diameter) / -2);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 32% 26%, #ffd8b1 0 8%, transparent 10%), var(--pearl);
+  animation: pearl-hop var(--pearl-hop-duration) ease-in-out var(--pearl-delay) infinite;
+}
+
+.word {
+  z-index: 1;
+  color: var(--ink);
+  font: 900 var(--title-size) / 1 var(--title-font);
+  -webkit-text-stroke: 15px var(--outline);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 12px 0 #c4a7e7);
+  animation: word-enter var(--title-enter) ease-out var(--title-delay) both;
+}
+
+@keyframes word-enter {
+  from { transform: translateY(108px) scale(.72); opacity: 0; }
+  65% { transform: translateY(-15px) scale(1.045); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}

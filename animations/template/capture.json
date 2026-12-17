@@ -3,5 +3,7 @@
   "height": null,
   "fps": null,
   "startMs": null,
-  "endMs": null
+  "endMs": null,
+  "maxColors": 256,
+  "dither": "sierra2_4a"
 }

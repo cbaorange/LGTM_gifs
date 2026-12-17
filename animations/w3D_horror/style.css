@@ -1,0 +1,108 @@
+body.gif-workspace {
+  margin: 0;
+  background-color: #303030;
+}
+
+.shared-field {
+  box-sizing: border-box;
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.picture {
+  background: var(--paper);
+}
+
+.opening {
+  background: var(--dark);
+}
+
+.picture, .opening, .scenery, .title, .noise, .scanlines, .flash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.noise i {
+  position: absolute;
+}
+
+.noise i {
+  background: var(--ink);
+  top: 0;
+  height: 100%;
+}
+
+.flash {
+  opacity: 0;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom, #080403 0 var(--scanline-thickness),
+    transparent var(--scanline-thickness) var(--scanline-pitch)
+  );
+  opacity: var(--scanline-opacity);
+  pointer-events: none;
+}
+
+.scenery {
+  background:
+    radial-gradient(ellipse 65% 18% at 50% 99%, color-mix(in srgb, var(--mist) 26%, transparent), transparent),
+    linear-gradient(to top, var(--gate-shadow), transparent 39%);
+}
+
+.gate {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 1.6;
+  transform-origin: 50% 74%;
+}
+
+.gate i {
+  position: absolute;
+  background: linear-gradient(100deg, var(--gate-paint), var(--gate-shadow));
+}
+
+.gate .cap {
+  inset: 0 0 auto;
+  height: 17%;
+  clip-path: polygon(0 0, 19% 22%, 50% 35%, 81% 22%, 100% 0, 97% 54%, 81% 79%, 50% 100%, 19% 79%, 3% 54%);
+}
+
+.gate .crossbeam {
+  inset: 22% 6% auto;
+  height: 7%;
+  border-bottom: 3px solid var(--gate-shadow);
+}
+
+.gate .plaque {
+  inset: 12% 47% auto;
+  height: 17%;
+}
+
+.gate .left-post, .gate .right-post {
+  top: 12%;
+  bottom: 0;
+  width: 6%;
+  border-radius: 0 0 4px 4px;
+}
+
+.gate .left-post {
+  left: 17%;
+  transform: skewX(-6deg);
+}
+
+.gate .right-post {
+  right: 17%;
+  transform: skewX(6deg);
+}
