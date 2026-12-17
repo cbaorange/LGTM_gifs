@@ -9,7 +9,7 @@ const lightRadiusY = 0.49;
 const rainOpacity = 0.8;
 
 // 星と落下文字の乱数種、星の数、基本半径（px）、光条のある星の明滅周期（ms）。
-const skySeed = 540;
+const skySeed = 545;
 const starCount = 255;
 const starRadius = 2.7;
 const twinkleMs = 2600;
@@ -102,12 +102,12 @@ const titleFont = '"Liberation Sans", Arial, sans-serif';
 const titleWeight = 700;
 const titleSize = 300;
 const titleSpacing = 22;
-const titleColor = '#fab41d';
+const titleColor = '#E6AB22';
 
 // 境界の弧の頂点（文字の上端0〜下端1）、下部に加算する環境光の強さ、白い反射線に混ぜる環境光の割合（各0〜1）。
 const goldSplit = 2 / 3;
-const goldLightAmount = 0.15;
-const reflectionLightRatio = 0.10;
+const goldLightAmount = 0.07;
+const reflectionLightRatio = 0.13;
 
 // 白い反射線の透過率（0で不透明、1で完全に透明）。
 const reflectionTransparency = 0.6;
@@ -130,10 +130,13 @@ const reflections = [
 const snowFont = 'monospace';
 
 // 雪の結晶と「|」を除く文字のサイズ倍率（各列の雪のサイズを1とする正の数）。
-const nonSnowScale = 0.7;
+const nonSnowScale = 0.65;
+
+// 雪に混ざる「|」の文字サイズ倍率（各列の雪のサイズを1とする正の数）。
+const snowBarScale = 0.9;
 
 // 左右に降る雪の結晶の候補。最初の記号は絵文字ではなく文字として表示する指定付き。
-const snowCharacters = ['❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❅','❅','❅','❅','❆','❆','❆','❆','|','|','|','|','晶','ヰ'];
+const snowCharacters = ['❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❄︎','❅','❅','❅','❅','❆','❆','❆','|','|','|','|','晶'];
 
 // 雪の初期中心（左上から右・下へpx）、文字サイズ（px）、倍率1で落下時間ぶん進む横移動量（px、右へ正）。
 // Mにかかる雪だけは、画面左端の代わりにMの右端からの距離を指定する。
@@ -152,8 +155,8 @@ const driftMultiplierMax = 2;
 const driftIntervalMinMs = 800;
 const driftIntervalMaxMs = 4000;
 
-// 文字の落下時間、切り替え間隔の最小・最大（ms）、文字色。
+// 文字の落下時間（ms）、切り替え間隔の候補（ms、正の整数を1つ以上）、文字色。
+// 各候補は等確率。同じ値を複数入れると、その分だけ選ばれやすくなる。
 const fallMs = 12000;
-const changeMinMs = 80;
-const changeMaxMs = 550;
+const changeIntervalsMs = [100,110,60,170,180,100,110,60,170,180,  400, 1200];
 const glyphColor = 'rgba(196, 249, 255, 0.8)';

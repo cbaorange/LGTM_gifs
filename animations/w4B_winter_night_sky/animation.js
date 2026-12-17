@@ -135,6 +135,9 @@
   MatrixCode.mount(field);
   const source = snowCharacters;
   if (!source.length) return;
+  if (!changeIntervalsMs.length || changeIntervalsMs.some(ms => !Number.isInteger(ms) || ms <= 0)) {
+    throw new Error('changeIntervalsMs に正の整数を1つ以上指定してください');
+  }
   for (const { x, fromM, y, size, drift } of glyphs) {
     const initialX = fromM == null ? x : titleRight + fromM;
     const distance = field.clientHeight + size;
@@ -157,12 +160,14 @@
       const cell = document.createElement('span');
       previous = choices[Math.floor(random(x ?? fromM, elapsed, 'char') * choices.length)];
       cell.textContent = previous;
-      if (!/^[❄❅❆|]/u.test(previous)) {
-        cell.style.fontSize = nonSnowScale + 'em';
+      if (!/^[❄❅❆]/u.test(previous)) {
+        const scale = previous === '|' ? snowBarScale : nonSnowScale;
+        cell.style.fontSize = scale + 'em';
         cell.style.lineHeight = size + 'px';
       }
       column.append(cell);
-      const duration = changeMinMs + random(x ?? fromM, elapsed, 'time') * (changeMaxMs - changeMinMs);
+      const intervalIndex = Math.floor(random(x ?? fromM, elapsed, 'time') * changeIntervalsMs.length);
+      const duration = changeIntervalsMs[intervalIndex];
       cell.animate([{ opacity: 1 }, { opacity: 0 }], { delay: elapsed, duration: Math.min(duration, rainEndMs - elapsed), easing: 'steps(1, end)' });
       elapsed += duration;
     }

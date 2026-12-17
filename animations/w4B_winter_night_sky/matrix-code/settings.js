@@ -18,11 +18,11 @@ const fadeMs = 750;
 
 // 文字ごとに金色になる確率（0〜1）、金色の文字の発光色と通常色（#rrggbb）。
 const goldProbability = 0.08;
-const goldGlowColor = '#ffce52';
-const goldNormalColor = '#644b0b';
+const goldGlowColor = '#FFEF73';
+const goldNormalColor = '#534A07';
 
 // 金色の文字の等速時の発光・保持・消失の所要時間（ms、0以上）。
-const goldGlowMs = 200;
+const goldGlowMs = 250;
 const goldHoldMs = 0;
 const goldFadeMs = 1400;
 
