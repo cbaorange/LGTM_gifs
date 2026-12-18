@@ -1,9 +1,9 @@
 {
-  "width": null,
-  "height": null,
-  "fps": null,
+  "width": 957,
+  "height": 290,
+  "fps": 20,
   "startMs": null,
   "endMs": null,
   "maxColors": 256,
-  "dither": "sierra2_4a"
+  "dither": "none"
 }

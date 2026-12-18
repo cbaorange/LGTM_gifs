@@ -5,7 +5,7 @@ const gifCopyStatus = document.querySelector("#gif-copy-status");
 const gifCopyRequests = new WeakMap();
 let latestGifCopyRequest;
 
-async function copyGifUrl(event) {
+async function copyGifMarkdown(event) {
   const item = event.target.closest(".gif-gallery-item");
   if (!item) return;
 
@@ -23,12 +23,13 @@ async function copyGifUrl(event) {
   let message;
 
   try {
-    await navigator.clipboard.writeText(image.src);
+    const url = image.dataset.copySrc ? new URL(image.dataset.copySrc, document.baseURI).href : image.src;
+    await navigator.clipboard.writeText(`![LGTM](${url})`);
     state = "copied";
-    message = `「${title}」のGIF画像のURLをコピーしました。`;
+    message = `「${title}」をMarkdown形式でコピーしました。`;
   } catch {
     state = "failed";
-    message = `「${title}」のGIF画像のURLをコピーできませんでした。`;
+    message = `「${title}」をMarkdown形式でコピーできませんでした。`;
   }
 
   if (gifCopyRequests.get(item) !== request) return;
@@ -42,4 +43,4 @@ async function copyGifUrl(event) {
   }, GIF_COPY_FEEDBACK_MS);
 }
 
-gifGallery.addEventListener("click", copyGifUrl);
+gifGallery.addEventListener("click", copyGifMarkdown);
