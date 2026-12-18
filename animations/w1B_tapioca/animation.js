@@ -20,6 +20,7 @@ setProperties(document.body, {
   "--tapioca-color": tapiocaColor,
   "--title-size": `${titleSize}px`,
   "--title-stroke": `${titleStroke}px`,
+  "--title-letter-spacing": `${titleLetterSpacing}px`,
   "--title-font": titleFont,
 });
 
@@ -29,7 +30,7 @@ function makeWave() {
   const controlRise = waveAmplitude * Math.PI / 6;
   const quarterLevels = [1, 0, 1, 2];
   const quarterSlopes = [-1, 0, 1, 0];
-  const bottom = sceneHeight + 2 * waveAmplitude + 2;
+  const bottom = sceneHeight + 2 * waveAmplitude + teaOverflowDistance + 2;
   const width = waveCount * waveLength;
   let pathData = `M 0 ${waveAmplitude}`;
 
@@ -55,14 +56,20 @@ function makeWave() {
   return svg;
 }
 
-const teaRiseMs = teaAccelerationMs + teaCruiseMs + teaBrakingMs;
-const teaDistance = sceneHeight + 2 * waveAmplitude;
-const teaSpeed = teaDistance / (teaAccelerationMs / 2 + teaCruiseMs + teaBrakingMs / 2);
-const teaAfterAcceleration = sceneHeight - teaSpeed * teaAccelerationMs / 2;
-const teaAfterCruise = teaAfterAcceleration - teaSpeed * teaCruiseMs;
+const secondRiseDelayMs = teaFirstRiseMs + teaFirstFallMs;
+const secondRiseMs = teaAccelerationMs + teaBrakingMs;
+const teaRiseMs = secondRiseDelayMs + secondRiseMs;
+const firstPeakY = sceneHeight - teaFirstRiseDistance;
+const secondStartY = firstPeakY + teaFirstFallDistance;
+const finalTeaY = -2 * waveAmplitude - teaOverflowDistance;
+const secondRiseDistance = secondStartY - finalTeaY;
+const accelerationDistance = secondRiseDistance * teaAccelerationMs / secondRiseMs;
 
 setProperties(field, {
   "--tea-rise-duration": `${teaRiseMs}ms`,
+  "--rise-delay": `${secondRiseDelayMs}ms`,
+  "--rise-duration": `${secondRiseMs}ms`,
+  "--sink-delay": `${teaRiseMs}ms`,
   "--wave-period": `${waveLength / waveSpeed}s`,
 });
 
@@ -79,60 +86,53 @@ setProperties(frontWave, {
 document.querySelector(".tea--back").append(backWave);
 document.querySelector(".tea--front").append(frontWave);
 
-function riseKeyframes(name, cruiseMs, brakingMs) {
-  return `
-    @keyframes ${name} {
-      from { translate: 0; animation-timing-function: linear; }
-      ${100 * cruiseMs / (cruiseMs + brakingMs)}% {
-        translate: 0 var(--cruise-distance);
-        animation-timing-function: ${braking};
-      }
-      to { translate: 0 var(--rise-distance); }
-    }
-  `;
-}
-
 motionRules.textContent = `
   @keyframes tea-rise {
     from {
       translate: 0 ${sceneHeight}px;
-      animation-timing-function: ${acceleration};
-    }
-    ${100 * teaAccelerationMs / teaRiseMs}% {
-      translate: 0 ${teaAfterAcceleration}px;
-      animation-timing-function: linear;
-    }
-    ${100 * (teaAccelerationMs + teaCruiseMs) / teaRiseMs}% {
-      translate: 0 ${teaAfterCruise}px;
       animation-timing-function: ${braking};
     }
-    to { translate: 0 ${-2 * waveAmplitude}px; }
+    ${100 * teaFirstRiseMs / teaRiseMs}% {
+      translate: 0 ${firstPeakY}px;
+      animation-timing-function: linear;
+    }
+    ${100 * secondRiseDelayMs / teaRiseMs}% {
+      translate: 0 ${secondStartY}px;
+      animation-timing-function: ${acceleration};
+    }
+    ${100 * (secondRiseDelayMs + teaAccelerationMs) / teaRiseMs}% {
+      translate: 0 ${secondStartY - accelerationDistance}px;
+      animation-timing-function: ${braking};
+    }
+    to { translate: 0 ${finalTeaY}px; }
   }
-  ${riseKeyframes("pearl-rise", pearlCruiseMs, pearlBrakingMs)}
-  ${riseKeyframes("title-rise", titleCruiseMs, titleBrakingMs)}
+  @keyframes object-rise {
+    from {
+      translate: 0;
+      animation-timing-function: ${acceleration};
+    }
+    ${100 * teaAccelerationMs / secondRiseMs}% {
+      translate: 0 ${-accelerationDistance}px;
+      animation-timing-function: ${braking};
+    }
+    to { translate: 0 ${-secondRiseDistance}px; }
+  }
 `;
 document.head.append(motionRules);
 
-const pearlRiseMs = pearlCruiseMs + pearlBrakingMs;
-const pearlRiseDistance = pearlRiseSpeed * (pearlCruiseMs + pearlBrakingMs / 2) / 1000;
 // 始点・終点で指定の横速度になるよう、正規化した二次曲線を使う。
 const glideEasing = `cubic-bezier(0.333333, ${2 / (3 * (1 + pearlDriftRatio))}, 0.666667, ${1 - 2 * pearlDriftRatio / (3 * (1 + pearlDriftRatio))})`;
 const pearlContainer = document.querySelector(".pearls");
-
 setProperties(pearlContainer, {
-  "--rise-delay": `${pearlDelayMs}ms`,
-  "--rise-duration": `${pearlRiseMs}ms`,
-  "--cruise-distance": `${-pearlRiseSpeed * pearlCruiseMs / 1000}px`,
-  "--rise-distance": `${-pearlRiseDistance}px`,
-  "--sink-delay": `${pearlDelayMs + pearlRiseMs}ms`,
   "--glide-easing": glideEasing,
+  "--pearl-center-color": `hsl(from ${tapiocaColor} h calc(s * ${pearlCenterSaturationRatio}) calc(l * ${pearlCenterLightnessRatio}))`,
 });
 
 for (const { x, y, horizontalSpeed, diameter, edgeBlur, opacity } of pearls) {
   const motion = document.createElement("div");
   const pearl = document.createElement("div");
-  const glideDistance = horizontalSpeed * (1 + pearlDriftRatio) / 2 * pearlRiseMs / 1000;
-  const sinkDistance = sceneHeight + diameter / 2 - y + pearlRiseDistance;
+  const glideDistance = horizontalSpeed * (1 + pearlDriftRatio) / 2 * secondRiseMs / 1000;
+  const sinkDistance = sceneHeight + diameter / 2 - y + secondRiseDistance;
   const sinkDuration = sinkDistance / pearlSinkSpeed;
   const driftDistance = horizontalSpeed * pearlDriftRatio * sinkDuration;
 
@@ -143,6 +143,7 @@ for (const { x, y, horizontalSpeed, diameter, edgeBlur, opacity } of pearls) {
     "--start-y": `${y}px`,
     "--diameter": `${diameter}px`,
     "--edge-blur": `${edgeBlur}px`,
+    "--pearl-gradient-start": `${diameter * pearlGradientRadiusRatio}px`,
     "--opacity": opacity,
     "--glide-distance": `${glideDistance}px`,
     "--drift-distance": `${driftDistance}px`,
@@ -154,36 +155,101 @@ for (const { x, y, horizontalSpeed, diameter, edgeBlur, opacity } of pearls) {
   pearlContainer.append(motion);
 }
 
-const titleDistance = titleStartY - sceneHeight / 2;
-const titleSpeed = titleDistance / (titleCruiseMs + titleBrakingMs / 2);
+const titleAfterRiseY = titleStartY - secondRiseDistance;
+// 画面中央を通過して、文字の縁取りまで画面外に出る位置まで沈み続ける。
+const titleSinkDistance = sceneHeight + (titleSize + titleStroke) / 2 - titleAfterRiseY;
 
 setProperties(document.querySelector(".title-motion"), {
   "--start-y": `${titleStartY}px`,
-  "--rise-delay": `${titleDelayMs}ms`,
-  "--rise-duration": `${titleCruiseMs + titleBrakingMs}ms`,
-  "--cruise-distance": `${-titleSpeed * titleCruiseMs}px`,
-  "--rise-distance": `${-titleDistance}px`,
+  "--sink-distance": `${titleSinkDistance}px`,
+  "--sink-duration": `${titleSinkDistance / titleSinkSpeed}s`,
 });
+
+// 最初の揺れで最大幅に達し、その時点から指数関数的に減衰する。
+const bubbleFirstPeakMs = bubbleSwayPeriodMs / 4;
+const longestBubbleRiseMs = Math.max(...bubbles.map(({ y, diameter }) =>
+  1000 * (y + diameter / 2 + 1) / bubbleRiseSpeed
+));
+const bubbleSwayCycles = Math.ceil(longestBubbleRiseMs / bubbleSwayPeriodMs);
+const bubbleSwayDurationMs = bubbleSwayCycles * bubbleSwayPeriodMs;
+const bubbleSwaySamplesPerCycle = 32;
+const bubbleSwaySampleCount = bubbleSwayCycles * bubbleSwaySamplesPerCycle;
+const bubbleSwayKeyframes = [];
+
+for (let index = 0; index <= bubbleSwaySampleCount; index += 1) {
+  const elapsedMs = index * bubbleSwayPeriodMs / bubbleSwaySamplesPerCycle;
+  const decaySeconds = Math.max(0, elapsedMs - bubbleFirstPeakMs) / 1000;
+  const envelope = Math.exp(-bubbleSwayDecayRate * decaySeconds);
+  const phase = 2 * Math.PI * index / bubbleSwaySamplesPerCycle;
+  const displacementRatio = envelope * Math.sin(phase);
+  const offset = 100 * index / bubbleSwaySampleCount;
+  bubbleSwayKeyframes.push(`${offset}% { translate: calc(var(--bubble-sway) * ${displacementRatio.toFixed(8)}) 0; }`);
+}
+
+motionRules.textContent += `@keyframes bubble-sway { ${bubbleSwayKeyframes.join("\n")} }`;
 
 const bubbleContainer = document.querySelector(".bubbles");
 setProperties(bubbleContainer, {
   "--bubble-color": bubbleColor,
-  "--bubble-rise-distance": `${-bubbleRiseDistance}px`,
+  "--bubble-fade-in": `${bubbleFadeInMs}ms`,
+  "--bubble-sway-duration": `${bubbleSwayDurationMs}ms`,
 });
 setProperties(pearlContainer, {
   "--pearl-shine-color": pearlShineColor,
   "--pearl-shine-opacity": pearlShineOpacity,
 });
 
-for (const { x, y, diameter, delayMs, durationMs } of bubbles) {
+for (const { x, y, diameter, delayMs, swayDirection } of bubbles) {
   const bubble = document.createElement("div");
+  const riseDistance = y + diameter / 2 + 1;
   bubble.className = "bubble";
   setProperties(bubble, {
     "--bubble-x": `${x}px`,
     "--bubble-y": `${y}px`,
     "--bubble-diameter": `${diameter}px`,
-    "--bubble-delay": `${delayMs}ms`,
-    "--bubble-duration": `${durationMs}ms`,
+    "--bubble-delay": `${secondRiseDelayMs + delayMs}ms`,
+    "--bubble-rise-distance": `${-riseDistance}px`,
+    "--bubble-duration": `${riseDistance / bubbleRiseSpeed}s`,
+    "--bubble-sway": `${bubbleSwayAmplitude * swayDirection}px`,
   });
   bubbleContainer.append(bubble);
+}
+
+
+// 撮影ごとに水玉の配置が変わらないよう固定シードで生成する。
+let dotRandomState = dotSeed >>> 0;
+function dotRandom() {
+  dotRandomState = (Math.imul(1664525, dotRandomState) + 1013904223) >>> 0;
+  return dotRandomState / 4294967296;
+}
+
+const dotContainer = document.querySelector(".dots");
+const dotTravelDistance = sceneHeight + dotMaxDiameter;
+const dotTravelMs = 1000 * dotTravelDistance / dotRiseSpeed;
+const dotCount = dots.length;
+const dotSizeValues = dots.map(({ sizeValue }) => sizeValue);
+const dotMinSizeValue = Math.min(...dotSizeValues);
+const dotMaxSizeValue = Math.max(...dotSizeValues);
+const dotSizeValueRange = dotMaxSizeValue - dotMinSizeValue;
+setProperties(dotContainer, {
+  "--dot-color": `hsl(from ${frontTeaColor} h calc(s + ${100 * dotSaturationDelta}) calc(l + ${100 * dotLightnessDelta}))`,
+  "--dot-opacity": dotOpacity,
+  "--dot-travel": `${-dotTravelDistance}px`,
+  "--dot-duration": `${dotTravelMs}ms`,
+});
+
+for (let index = 0; index < dotCount; index += 1) {
+  const dot = document.createElement("div");
+  const { sizeValue, visible } = dots[index];
+  const sizeRatio = dotSizeValueRange === 0 ? 0 : (sizeValue - dotMinSizeValue) / dotSizeValueRange;
+  const diameter = dotMinDiameter + sizeRatio * (dotMaxDiameter - dotMinDiameter);
+  dot.className = "dot";
+  dot.hidden = !visible;
+  setProperties(dot, {
+    "--dot-x": `${dotRandom() * sceneWidth}px`,
+    "--dot-y": `${sceneHeight + dotMaxDiameter / 2}px`,
+    "--dot-diameter": `${diameter}px`,
+    "--dot-delay": `${-index * dotTravelMs / dotCount}ms`,
+  });
+  dotContainer.append(dot);
 }

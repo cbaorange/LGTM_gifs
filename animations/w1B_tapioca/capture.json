@@ -1,7 +1,9 @@
 {
-  "width": 1980,
-  "height": 600,
+  "width": 858,
+  "height": 260,
   "fps": 20,
   "startMs": 0,
-  "endMs": 10000
+  "endMs": 6500,
+  "maxColors": 128,
+  "dither": "none"
 }

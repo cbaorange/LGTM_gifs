@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -35,6 +36,57 @@ def render(action, name, output):
     if action == 'capture':
         mounts.append((GEN / 'frames', '/app/frames', 'rw'))
     docker(['node', 'scripts/stage-gif.mjs', action, name], mounts)
+
+
+def webp(name, folder, temp, quality):
+    sys.path.insert(0, str(GEN / 'webp-packages'))
+    try:
+        from PIL import Image, ImageSequence
+    except ImportError:
+        raise ValueError('WebP requires Pillow. See generator/webp.md for setup.')
+    if quality is None:
+        quality = json.loads((GEN / 'webp.json').read_text())['quality']
+    if type(quality) is not int or not 0 <= quality <= 100:
+        raise ValueError('WebP quality must be an integer from 0 to 100.')
+
+    source = source_hash(name)
+    docker(['node', 'scripts/stage-webp.mjs', name],
+           [(ROOT / 'animations', '/app/animations', 'ro'), (temp, '/app/frames', 'rw')])
+    info = json.loads((temp / 'frames.json').read_text())
+    size = info['width'], info['height']
+    frames = []
+    for index in range(info['count']):
+        with Image.open(temp / f'frame-{index:08d}.png') as image:
+            frames.append(image.convert('RGBA').resize(size, Image.Resampling.LANCZOS))
+    # 各フレームの境界を丸め、15 FPSなどでの累積誤差を防ぐ。
+    times = [round(i * 1000 / info['fps']) for i in range(len(frames) + 1)]
+    durations = [end - start for start, end in zip(times, times[1:])]
+    output = temp.parent / 'preview.webp'
+    frames[0].save(output, save_all=True, append_images=frames[1:], loop=0,
+                   duration=durations, quality=quality, lossless=False, method=4)
+    del frames
+    with Image.open(output) as result:
+        if result.size != size or not result.is_animated or result.info.get('loop') != 0:
+            raise ValueError('Expected a looping animated WebP at the specified size.')
+        # WebPは連続する同じ絵を1フレームにまとめることがある。
+        elapsed = 0
+        boundaries = set(times)
+        for frame in ImageSequence.Iterator(result):
+            frame.load()
+            delay = frame.info['duration']
+            elapsed += delay
+            if delay <= 0 or elapsed not in boundaries:
+                raise ValueError('Unexpected WebP frame timing.')
+        if elapsed != times[-1]:
+            raise ValueError('Unexpected WebP duration.')
+        count = result.n_frames
+    if source_hash(name) != source:
+        raise ValueError('撮影中に作品が変更されました。再撮影してください。')
+    version = revision(source, output)
+    preview = folder / f'{version}.webp'
+    output.replace(preview)
+    print(f'WebP {size[0]}×{size[1]}, quality {quality}, {count} frames, {elapsed} ms, {preview.stat().st_size} bytes')
+    print(f'Preview: {preview}\nRevision: {version}')
 
 
 def measure(name):
@@ -146,6 +198,9 @@ def main():
     commands.add_parser('setup')
     for action in ('capture', 'measure'):
         commands.add_parser(action, allow_abbrev=False).add_argument('workspace')
+    webp_parser = commands.add_parser('webp', allow_abbrev=False)
+    webp_parser.add_argument('--quality', type=int)
+    webp_parser.add_argument('workspace')
     sub = commands.add_parser('publish', allow_abbrev=False)
     sub.add_argument('workspace')
     sub.add_argument('--revision', required=True)
@@ -163,16 +218,19 @@ def main():
         return measure(name)
     if args.action == 'publish' and (args.title is None) != (args.alt is None):
         parser.error('Specify both --title and --alt or neither.')
-    folder = STAGING / name
+    staging = GEN / 'staging-webp' if args.action == 'webp' else STAGING
+    folder = staging / name
     if folder.resolve() != folder or GALLERY.resolve() != GALLERY:
         parser.error('Unexpected symbolic link in output directory.')
     folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=STAGING) as directory:
+    with tempfile.TemporaryDirectory(dir=staging) as directory:
         # Only this empty child is shared with the container's unprivileged user.
         # The enclosing temporary directory remains private on the host.
         temp = Path(directory) / 'output'
         temp.mkdir()
         temp.chmod(0o777)
+        if args.action == 'webp':
+            return webp(name, folder, temp, args.quality)
         if args.action == 'capture':
             return capture(name, folder, temp)
         # Serialise gallery changes across workspaces. A crashed process releases the lock.

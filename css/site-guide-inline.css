@@ -1,13 +1,18 @@
-.site-guide-inline {
+.site-guide {
+  position: relative;
   grid-template-columns: 1fr 2px 1fr 2px 1fr;
   display: grid;
   width: max-content;
   margin-inline: auto;
   justify-content: center;
   padding-block: 100px 123px;
-  row-gap: 25px; /*ヘッダーとコンテンツとの空間確保*/
   column-gap: 40px;
+}
 
+.site-guide-inline {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
 }
 
 .site-guide-text {
@@ -30,7 +35,7 @@
 }
 
 .site-guide-partition{
-  /*widthはsite-guide-inlineのgrid-template-columnsで決める*/
+  /*widthはsite-guideのgrid-template-columnsで決める*/
   background-color: var(--color-gray-dark);
   border-radius: 1px;
   transform: translateY(10px);
@@ -38,4 +43,72 @@
 
 .site-guide-links {
   display: flex;
+}
+
+.site-guide-size {
+  --site-guide-size-color: var(--color-text-gray);
+  color: var(--site-guide-size-color);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: fit-content;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.site-guide-size-label {
+  text-decoration: underline solid currentColor;
+  text-underline-offset: 0.25em;
+}
+
+.site-guide-size-icon {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  border: 1px solid var(--site-guide-size-color);
+  border-radius: 3px;
+  font-size: 14.3px;
+  font-weight: bold;
+  line-height: 1;
+  background-color: transparent;
+}
+
+.site-guide-size[aria-expanded="true"] .site-guide-size-icon {
+  background-color: var(--site-guide-size-color);
+  color: var(--color-white);
+}
+
+.site-guide-size:is(:hover, :focus-visible) {
+  --site-guide-size-color: var(--color-text-gray-light);
+}
+
+.site-guide-size-description {
+  position: absolute;
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background-color: var(--color-speach-bubble);
+  color: var(--color-speach-text);
+}
+
+.site-guide-size-description::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 22px;
+  border: 8px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--color-speach-bubble);
 }

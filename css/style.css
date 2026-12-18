@@ -8,9 +8,14 @@
   --color-white: #f0f0f0;
   --color-gray-light: #eaeaea;
   --color-gray-dark: #c0c0c0;
-  --color-text-gray: #666666;
+
+  --color-text-gray-light: #a0a0a0;
+  --color-text-gray: #606060;
   --color-text-black: #303030;
   --color-text-green: #8daa3e;
+
+  --color-speach-text: #5a5a5a;
+  --color-speach-bubble: #e8e8e8;
 
   /*もう使わない。いつか消す*/
   /*--site-guide-spacing: 100px;*/

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/style.css">
   <script src="./mascot.js" defer></script>
   <script src="./gif-gallery.js" defer></script>
+  <script src="./site-guide.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -32,41 +33,57 @@
   </header>
   <div class="mascot-return-area" aria-hidden="true"></div>
 
-  <section class="site-guide-inline">
-    <div class="site-guide-text">
-      <h2 class="site-guide-title">使い方</h2>
-      <p class="site-guide-body">画像をクリックしてコピー</p>
-      <p class="site-guide-body">レビュー文にURLを貼り付け</p>
-    </div>
-
-    <div class="site-guide-partition"></div>
-
-    <div class="site-guide-text">
-      <h2 class="site-guide-title">こだわり</h2>
-      <p class="site-guide-body">横長なので画面を圧迫しない</p>
-      <p class="site-guide-body">全部gifなので動いて楽しい</p>
-    </div>
-
-    <div class="site-guide-partition"></div>
-
-    <div class="site-guide-text">
-      <h2 class="site-guide-title">作った人</h2>
-      <p class="site-guide-body">しば</p>
-      <div class="site-guide-links">
-        <a class="site-guide-body link">X</a>
-        <span class="site-guide-body">　/　</span>
-        <a class="site-guide-body link">RUNTEQ</a>
+  <div class="site-guide">
+    <section class="site-guide-inline">
+      <div class="site-guide-text">
+        <h2 class="site-guide-title">使い方</h2>
+        <p class="site-guide-body">画像をクリックしてコピー</p>
+        <p class="site-guide-body">レビュー文にそのまま貼り付け</p>
       </div>
-    </div>
-  </section>
 
-  <span id="gif-copy-description" hidden>GIF画像のURLをクリップボードにコピー</span>
+      <div class="site-guide-partition"></div>
+
+      <div class="site-guide-text">
+        <h2 class="site-guide-title">こだわり</h2>
+        <p class="site-guide-body">横長なので画面を圧迫しない</p>
+        <button type="button" class="site-guide-size site-guide-body" aria-expanded="false" aria-controls="site-guide-size-description">
+          <span class="site-guide-size-label">画像のサイズは2MB以下</span>
+          <span class="site-guide-size-icon" aria-hidden="true">i</span>
+        </button>
+      </div>
+
+      <div class="site-guide-partition"></div>
+
+      <div class="site-guide-text">
+        <h2 class="site-guide-title">作った人</h2>
+        <p class="site-guide-body">しば</p>
+        <div class="site-guide-links">
+          <a class="site-guide-body link">X</a>
+          <span class="site-guide-body">　/　</span>
+          <a class="site-guide-body link">RUNTEQ</a>
+        </div>
+      </div>
+    </section>
+    <p id="site-guide-size-description" class="site-guide-size-description site-guide-body" hidden>
+      スクリーンショットなら<br>およそ1枚ぶんです。<br>
+    </p>
+  </div>
+
+  <span id="gif-copy-description" hidden>GIF画像をMarkdown形式でクリップボードにコピー</span>
   <div id="gif-copy-status" class="gif-gallery-status" role="status" aria-atomic="true"></div>
 
   <section class="gif-gallery" aria-label="LGTM GIFサンプル">
     <!--おすすめ-->
 
     <!--新着gif挿入箇所-->
+    <!-- w1B_tapioca -->
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/gifs/w1B_tapioca.gif" alt="ミルクティーが画面を満たし、タピオカとLGTMの文字が浮かび上がる。水玉と気泡が上昇する" width="858" height="260">
+      </span>
+      <span class="gif-gallery-title">■ タピオカ</span>
+    </button>
+
     <!-- w4B_winter_night_sky -->
     <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
       <span class="gif-gallery-image">
