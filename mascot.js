@@ -86,6 +86,18 @@ function handleReturnAreaPointer(event) {
   }
 }
 
+function handleReturnAreaClick(event) {
+  if (event.detail === 0) return;
+
+  const { left, top, width, height } = returnArea.getBoundingClientRect();
+  const distance = Math.hypot(event.clientX - (left + width / 2), event.clientY - (top + height / 2));
+  if (distance > width / 2) return;
+
+  returnHome();
+  scheduleBlink();
+}
+
 returnArea.addEventListener("pointerenter", handleReturnAreaPointer);
 returnArea.addEventListener("pointerleave", handleReturnAreaPointer);
+document.addEventListener("click", handleReturnAreaClick, { capture: true });
 scheduleBlink();
