@@ -1,0 +1,75 @@
+body { margin: 0; background: var(--zenith); }
+.viewport { width: 100%; overflow: hidden; }
+.field {
+  width: 1980px;
+  height: 600px;
+  position: relative;
+  transform-origin: top left;
+  overflow: hidden;
+  background: radial-gradient(ellipse var(--radius-x) var(--radius-y) at var(--light-x) var(--light-y),
+    var(--light), transparent) var(--zenith);
+}
+svg, .letters, .title { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mc-field { mix-blend-mode: screen; opacity: var(--rain-opacity); }
+.letters { z-index: 1; }
+.letters div {
+  position: absolute;
+  color: var(--glyph);
+  font: normal 1em/1 var(--snow-font);
+  text-align: center;
+  width: 1em;
+  margin-left: -.5em;
+}
+.letters span { position: absolute; inset: 0; }
+
+.next-year {
+  min-height: calc(var(--gallery-top-gap) * var(--field-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--profile-text-gap) * var(--field-scale));
+  color: var(--light);
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+}
+.profile-icon {
+  position: relative;
+  flex: none;
+  width: calc(var(--profile-icon-diameter) * var(--field-scale));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--profile-background);
+}
+.profile-icon img {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--profile-crop-offset) * var(--profile-crop-scale) * var(--field-scale));
+  height: auto;
+  width: calc(320px * var(--profile-crop-scale) * var(--field-scale));
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+.next-year-text h1, .next-year-text p {
+  margin: 0;
+  line-height: 1.15;
+}
+.next-year-text h1 {
+  font-size: calc(var(--next-year-heading-size) * var(--field-scale));
+}
+.next-year-text p {
+  margin-top: calc(var(--next-year-line-gap) * var(--field-scale));
+  font-size: calc(var(--next-year-text-size) * var(--field-scale));
+}
+
+.lgtm-images {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--gallery-gap) * var(--field-scale));
+}
+.lgtm-images img {
+  display: block;
+  width: calc(var(--gallery-image-width) * var(--field-scale));
+  height: auto;
+  object-fit: contain;
+}

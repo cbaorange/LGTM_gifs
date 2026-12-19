@@ -21,6 +21,8 @@ MatrixCode.generateCharacters = function (rows, probability, random) {
       const word = words[Math.floor(random('word', row) * words.length)];
       if (row + word.length <= rows) {
         result.push(...word);
+        // 頻出単語の直後に空きがあれば、通常文字を必ず1つ入れる。
+        if (result.length < rows) result.push(source[index++ % source.length]);
         continue;
       }
     }

@@ -12,13 +12,19 @@ body.gif-workspace {
 }
 
 .field, .opening {
-  background: var(--black);
+  background: var(--dark);
 }
 
-.opening, .title, .noise, .flash {
+.opening, .scenery, .title, .noise, .scratches, .screen-tint, .flash, .ending {
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+.scenery {
+  background: radial-gradient(ellipse var(--vignette-radius-x) var(--vignette-radius-y), transparent var(--vignette-start), var(--vignette-color) 100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .title {
@@ -28,34 +34,49 @@ body.gif-workspace {
   line-height: 1;
 }
 
-.splash, .splash i, .noise i {
+.splash, .splash i, .noise i, .scratches i {
   position: absolute;
 }
 
-/* 濃い中心、かすれた放射状の筋、外側の飛沫を重ねる */
-.splash {
-  background: radial-gradient(ellipse 44% 35%, var(--deep), var(--red) 82%, transparent 83%);
+/* 筋の根元を血だまりで覆い、先端は外へ伸ばす。 */
+.splash svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
 }
 
 .splash i {
-  background: var(--red);
   border-radius: 65% 35% 46% 54% / 48% 55% 45% 52%;
 }
 
-.noise i {
-  background: var(--black);
+.round-spray i:not(.streak) {
+  border-radius: 50%;
+}
+
+.noise i, .scratches i {
   top: 0;
   height: 100%;
+}
+
+.noise i {
+  background: var(--ink);
+}
+
+.screen-tint {
+  background: var(--screen-tint-color);
+  opacity: var(--screen-tint-opacity);
+  pointer-events: none;
 }
 
 .flash {
   opacity: 0;
 }
 
-.splash::after {
-  content: "";
-  position: absolute;
-  inset: 14% 7%;
-  border-radius: 49% 37% 58% 35% / 35% 61% 38% 62%;
-  background: radial-gradient(ellipse at 38% 47%, var(--deep), var(--red) 68%);
+.ending {
+  background: var(--dark);
+  opacity: 0;
+  pointer-events: none;
 }

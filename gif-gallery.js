@@ -1,5 +1,3 @@
-const GIF_COPY_FEEDBACK_MS = 1000;
-
 const gifGallery = document.querySelector(".gif-gallery");
 const gifCopyStatus = document.querySelector("#gif-copy-status");
 const gifCopyRequests = new WeakMap();
@@ -10,6 +8,7 @@ async function copyGifMarkdown(event) {
   if (!item) return;
 
   clearTimeout(gifCopyRequests.get(item)?.timeoutId);
+  delete item.dataset.copyDismissing;
   delete item.dataset.copyState;
 
   const request = {};
@@ -38,9 +37,19 @@ async function copyGifMarkdown(event) {
   if (latestGifCopyRequest === request) gifCopyStatus.textContent = message;
 
   request.timeoutId = setTimeout(() => {
-    delete item.dataset.copyState;
-    gifCopyRequests.delete(item);
-  }, GIF_COPY_FEEDBACK_MS);
+    item.dataset.copyDismissing = "";
+  }, gifCopyFeedbackMs);
 }
 
 gifGallery.addEventListener("click", copyGifMarkdown);
+
+gifGallery.addEventListener("animationend", (event) => {
+  if (event.animationName !== "gif-copy-dismiss" || event.pseudoElement !== "::after") return;
+
+  const item = event.target.closest(".gif-gallery-item[data-copy-dismissing]");
+  if (!item) return;
+
+  delete item.dataset.copyState;
+  delete item.dataset.copyDismissing;
+  gifCopyRequests.delete(item);
+});

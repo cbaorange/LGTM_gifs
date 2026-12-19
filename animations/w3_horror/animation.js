@@ -1,9 +1,19 @@
 const field = document.querySelector('.field');
 const noise = field.querySelector('.noise');
+const scratches = field.querySelector('.scratches');
 const peak = (FLASH.start + FLASH.rise) * 1000;
-field.style.setProperty('--black', BLACK);
+field.style.setProperty('--dark', darkColor);
+field.style.setProperty('--ink', inkColor);
+field.style.setProperty('--vignette-color', vignetteColor);
+field.style.setProperty('--vignette-radius-x', vignetteRadiusX * 100 + '%');
+field.style.setProperty('--vignette-radius-y', vignetteRadiusY * 100 + '%');
+field.style.setProperty('--vignette-start', vignetteStart * 100 + '%');
+field.style.setProperty('--screen-tint-color', screenTintColor);
+field.style.setProperty('--screen-tint-opacity', screenTintOpacity);
 field.style.setProperty('--red', BLOOD);
-field.style.setProperty('--deep', DEEP_RED);
+field.style.setProperty('--blood-base', bloodBase);
+field.style.setProperty('--pool', bloodPool);
+field.style.setProperty('--glint', bloodGlint);
 
 MatrixCode.settings.defaults.atmosphereColor = PAPER;
 MatrixCode.mount(field);
@@ -20,8 +30,27 @@ function switchAt(element, before, after, time) {
   element.animate([before, after], { duration: time, easing: 'steps(1, end)', fill: 'both' });
 }
 
+field.querySelector('.side-spray').setAttribute('transform', 'scale(' + sideSprayScale + ' 1)');
+field.querySelector('.lower-spray').setAttribute('transform', 'scale(1 ' + lowerSprayScale + ')');
+
 field.querySelectorAll('.splash').forEach((element, index) => {
-  const { start, x, y, size, angle } = SPLASHES[index];
+  const { start, x, y, size, angle, drops, spread, near, far, power } = SPLASHES[index];
+  const pattern = streakPatterns[index];
+  // 血だまりの回転を打ち消し、光の向きを画面基準にそろえる。
+  const reflection = element.querySelector('.pool-reflection');
+  const units = reflection.ownerSVGElement.viewBox.baseVal.width / size;
+  const offset = element.classList.contains('round-spray')
+    ? `translate(${rightReflectionX * units} ${rightReflectionY * units})`
+    : '';
+  reflection.setAttribute('transform', `rotate(${-angle}) ${offset} rotate(${reflectionAngle})`);
+  if (index === 0) {
+    const moveReflection = (selector, dx, dy) => {
+      reflection.querySelector(selector).setAttribute('transform',
+        `rotate(${-reflectionAngle}) translate(${dx * units} ${dy * units}) rotate(${reflectionAngle})`);
+    };
+    moveReflection('.left-main-reflection', leftMainReflectionX, 0);
+    moveReflection('.left-small-reflection', leftSmallReflectionX, leftSmallReflectionY);
+  }
   Object.assign(element.style, {
     width: size + 'px', height: size + 'px', left: x + 'px', top: y + 'px',
     transform: 'translate(-50%, -50%) rotate(' + angle + 'deg)',
@@ -29,37 +58,50 @@ field.querySelectorAll('.splash').forEach((element, index) => {
   switchAt(element, { opacity: 0 }, { opacity: 1 }, start * 1000);
 
   // 中心から右方向に飛び散る。親の回転で左右の向きを変える。
-  for (let n = 0; n < 126; n++) {
+  for (let n = 0; n < streakCount + drops; n++) {
     const rand = key => MatrixCode.random(SEED, 'blood', index, n, key);
-    const streak = n < 24;
-    const theta = (rand('angle') - 0.5) * (streak ? 5 : 2.4);
-    const radius = streak ? 37 : 35 + rand('radius') ** 2 * 95;
+    const streak = n < streakCount;
+    const direction = rand('angle') - 0.5;
+    const theta = streak
+      ? pattern.offset + direction * pattern.arc
+      : direction * (2.4 * spread);
+    const radius = streak ? pattern.radius * 100 : 100 * (near + rand('radius') ** power * (far - near));
     const width = streak ? 16 + rand('length') ** 3 * 78 : 0.6 + rand('length') ** 4 * 8;
     const height = streak ? 2 + rand('width') ** 2 * 14 : width * (0.3 + rand('width') * 0.7);
-    mark(element, {
+    const particle = mark(element, {
+      backgroundColor: rand('tone') < darkDropRatio ? bloodBase : BLOOD,
       clipPath: streak ? "polygon(0 0, 48% 26%, 97% 41%, 100% 54%, 66% 53%, 32% 88%, 0 100%)" : "none",
       left: 50 + radius * Math.cos(theta) + '%', top: 50 + radius * Math.sin(theta) + '%',
       width: width + '%', height: height + '%',
       transform: 'translate(-50%, -50%) rotate(' + theta + 'rad)',
     });
+    if (streak) particle.classList.add('streak');
   }
 });
 switchAt(field.querySelector('.opening'), { opacity: 1 }, { opacity: 0 }, peak);
+switchAt(field.querySelector('.scenery'), { opacity: 0 }, { opacity: 1 }, peak);
 
 const title = field.querySelector('.title');
 Object.assign(title.style, { fontFamily: TITLE.font, fontSize: TITLE.size + 'px', gap: TITLE.gap + 'px' });
-switchAt(title, { color: BLOOD }, { color: BLACK }, peak);
+switchAt(title, { color: BLOOD }, { color: inkColor }, peak);
 Array.from(title.children).forEach((letter, i) => {
   switchAt(letter, { opacity: 0 }, { opacity: 1 }, (TITLE.start + i * TITLE.interval) * 1000);
 });
 
 const flash = field.querySelector('.flash');
+flash.hidden = !flashEnabled;
 flash.style.background = FLASH.color;
 const span = FLASH.rise + FLASH.hold + FLASH.fall;
 flash.animate([
   { opacity: 0 }, { opacity: 1, offset: FLASH.rise / span },
   { opacity: 1, offset: (FLASH.rise + FLASH.hold) / span }, { opacity: 0 },
 ], { delay: FLASH.start * 1000, duration: span * 1000 });
+
+field.querySelector('.ending').animate([{ opacity: 0 }, { opacity: 1 }], {
+  delay: endingFadeStart * 1000,
+  duration: endingFadeDuration * 1000,
+  fill: 'both',
+});
 
 // 1始まりのカウントを全レイヤーで共有する。最終フレームを足して等間隔にする。
 function cycles(element, count, frame) {
@@ -71,7 +113,7 @@ const channels = PAPER.slice(1).match(/../g).map(hex => Math.round(parseInt(hex,
 cycles(field, 2, n => ({ backgroundColor: n === 1 ? PAPER : 'rgb(' + channels.join(',') + ')' }));
 
 for (const line of LINES) {
-  const scratch = mark(noise, { left: line.x + 'px', width: line.width + 'px' });
+  const scratch = mark(scratches, { left: line.x + 'px', width: line.width + 'px', backgroundColor: scratchColor });
   cycles(scratch, REPEAT, n => ({ opacity: Number(line.cycles.includes(n)) }));
 }
 

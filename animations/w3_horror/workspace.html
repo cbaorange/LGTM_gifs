@@ -17,10 +17,121 @@
 </head>
 <body class="gif-workspace">
   <main class="shared-field field" aria-label="GIF制作フィールド">
-    <div class="opening"><div class="splash"></div><div class="splash"></div></div>
-    <div class="title" aria-label="LGTM"><span>L</span><span>G</span><span>T</span><span>M</span></div>
+    <div class="screen-tint" aria-hidden="true"></div>
+    <div class="scratches" aria-hidden="true"></div>
     <div class="noise"></div>
+    <div class="opening" aria-hidden="true">
+      <div class="splash">
+        <svg viewBox="-50 -50 100 100">
+          <path fill="var(--blood-base)" d="
+            M-42 8 Q-44 -22 -20 -27 C-9 -29 -10 -42 -8 -46
+            C-9 -25 -4 -32 3 -30 Q9 -27 20 -40 Q12 -26 23 -25
+            C32 -24 28 -17 48 -25 C30 -15 43 -13 34 -8
+            Q29 -3 66 -5 C42 -3 38 -1 42 5 Q43 10 33 11
+            C25 14 47 24 52 28 Q29 18 25 23 Q21 26 27 36
+            C13 22 17 34 4 30 Q-26 35 -42 8Z"/>
+          <path fill="var(--red)" d="
+            M-5 -29 Q5 -26 16 -34 Q7 -24 3 -26Z
+            M27 -19 C32 -18 39 -23 48 -25 Q34 -19 32 -16Z
+            M32 2 Q52 3 59 7 Q52 5 39 6Z M18 17 Q24 20 26 28 Q23 22 18 21Z"/>
+          <path fill="var(--glint)" d="
+            M14 -23 Q17 -25 22 -24 Q16 -24 15 -22Z
+            M29 -13 Q32 -15 36 -15 Q32 -14 29 -13Z
+            M35 3 Q39 2 45 4 L36 4Z M23 9 q3 -2 5 0 q-4 -0.5 -5 0Z"/>
+          <path fill="var(--pool)" d="
+            M-40 2 Q-32 -28 -12 -23 C0 -20 -6 -31 7 -25
+            Q12 -21 26 -29 C14 -20 30 -23 25 -15 Q23 -10 39 -16
+            C16 -6 33 -4 47 -5 Q24 -2 32 4 C37 9 16 5 28 15
+            Q35 20 39 21 C19 15 20 11 14 17 Q11 25 1 22
+            C-12 18 -24 37 -40 2Z"/>
+          <g class="pool-reflection">
+            <g class="left-main-reflection">
+              <path fill="var(--red)" d="
+                M-10 -17 Q-6 -21 -2 -21.6 Q-0.5 -21.9 0 -23.1
+                C0.5 -21.6 3 -22.1 5 -21.7 Q7 -21.3 9.3 -22.5
+                Q8.3 -21.4 6.8 -20.8 Q3 -21 0 -20.2
+                Q-5 -20.4 -10 -17Z"/>
+              <path fill="var(--glint)" d="
+                M-1.5 -21.5 Q0 -22.3 3.8 -21.6 Q1.2 -21.7 -1.5 -21.5Z"/>
+            </g>
+            <g class="left-small-reflection">
+              <path fill="var(--red)" d="
+                M8.6 -20.3 Q10.6 -20.5 11.6 -19 Q10 -20 8.6 -20.3Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="splash round-spray">
+        <svg viewBox="-50 -50 100 100">
+          <g class="round-pool">
+            <!-- 重なる突起の根元を丸い芯で覆い、縁の一部を突起に沿って引き伸ばす。 -->
+            <path fill="var(--blood-base)" d="
+              M-30 -4 Q-28 -32 -6 -29 C2 -28 3 -37 4 -42
+              C4 -28 11 -35 15 -28 Q19 -24 32 -43
+              C24 -30 30 -30 24 -23 Q20 -17 40 -24
+              C27 -17 34 -13 31 -10 Q26 -5 58 -3
+              C38 -2 34 -1 37 5 Q40 10 53 17
+              Q31 8 28 16 C23 26 13 29 6 28
+              Q-28 34 -30 -4Z"/>
+            <path fill="var(--red)" d="
+              M3 -34 Q5 -29 12 -31 Q8 -28 4 -29Z
+              M21 -30 Q26 -33 32 -43 Q26 -31 22 -28Z
+              M28 -18 Q33 -21 40 -24 Q32 -19 31 -16Z
+              M31 6 Q40 8 53 17 Q41 11 35 11Z"/>
+            <path fill="var(--glint)" d="
+              M9 -29 Q13 -30 15 -27 Q12 -29 9 -29Z
+              M24 -19 Q28 -20 31 -20 Q26 -18 24 -19Z
+              M32 -4 Q37 -4 41 -3 L34 -3Z"/>
+            <path fill="var(--pool)" d="
+              M-26 -3 Q-25 -26 -7 -24 C1 -22 5 -32 11 -26
+              Q16 -20 25 -32 C18 -19 27 -24 21 -18
+              Q17 -13 32 -19 C18 -10 34 -12 26 -7
+              Q23 -3 45 -3 C24 -1 32 3 29 6
+              Q27 9 39 12 C22 7 26 19 15 20
+              Q-20 31 -26 -3Z"/>
+            <g class="pool-reflection">
+              <path fill="var(--red)" d="
+                M-14 -5 Q-13 -7 -11 -8 Q-12 -6 -14 -5Z
+                M-10 -8.6 C-7 -11.5 -1 -13 5 -11.7
+                Q1 -11.8 -2 -10.5 Q-7 -10 -10 -8.6Z"/>
+              <path fill="var(--glint)" d="
+                M-9 -9.4 Q-6 -11.6 -3 -11.7 Q-6 -10.6 -9 -9.4Z"/>
+            </g>
+          </g>
+          <g fill="var(--blood-base)">
+            <!-- 上端と右端で見切れる粒と、縁の近くの小粒。 -->
+            <ellipse cx="43" cy="23.5" rx="3.3" ry="2.1" fill="var(--red)"/>
+            <circle cx="39" cy="16" r="1.7"/>
+            <ellipse cx="5" cy="-45" rx="2.5" ry="3.9" fill="var(--red)"/>
+            <circle cx="6" cy="-37" r="0.9"/>
+            <circle cx="36" cy="-12" r="1.2"/>
+            <circle cx="19" cy="-33" r="1.5"/>
+            <g class="side-spray">
+              <ellipse cx="112" cy="17" rx="4.8" ry="1.9" transform="rotate(10 112 17)" fill="var(--red)"/>
+              <ellipse cx="77" cy="28" rx="3.6" ry="1.6" transform="rotate(19 77 28)" fill="var(--red)"/>
+              <ellipse cx="124" cy="19" rx="2.2" ry="1.4"/>
+              <ellipse cx="95" cy="24" rx="3.7" ry="1.2"/>
+              <circle cx="86" cy="30" r="1.3"/>
+            </g>
+            <g class="lower-spray">
+              <ellipse cx="24" cy="-47" rx="2.5" ry="5.6" transform="rotate(22 24 -47)" fill="var(--red)"/>
+              <ellipse cx="59" cy="-42" rx="4.6" ry="2.2" transform="rotate(-33 59 -42)" fill="var(--red)"/>
+              <ellipse cx="29" cy="-61" rx="2.3" ry="3.6" transform="rotate(23 29 -61)"/>
+              <circle cx="33" cy="-71" r="1.2"/>
+              <circle cx="15" cy="-44" r="1.5"/>
+              <circle cx="39" cy="-39" r="2"/>
+              <circle cx="48" cy="-51" r="1"/>
+              <circle cx="68" cy="-48" r="1.7"/>
+              <circle cx="76" cy="-52" r="0.9"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="scenery" aria-hidden="true"></div>
+    <div class="title" aria-label="LGTM"><span>L</span><span>G</span><span>T</span><span>M</span></div>
     <div class="flash"></div>
+    <div class="ending" aria-hidden="true"></div>
   </main>
 </body>
 </html>
