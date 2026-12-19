@@ -13,14 +13,10 @@ const guideContent = siteGuide.querySelector(".site-guide-inline");
 const guideDialog = document.querySelector("#site-guide-dialog");
 const guideOpen = document.querySelector(".site-guide-open");
 
-// 横並びのうちに線の内側を測り、縦並びに変わっても同じ境界を使う。
-const [leftLine, rightLine] = siteGuide.querySelectorAll(".site-guide-partition");
-const guideWidth = rightLine.getBoundingClientRect().left - leftLine.getBoundingClientRect().right;
-// 範囲構文に対応していないブラウザでも境界値ちょうどはPC表示にする。
-const mobileView = matchMedia(`not all and (min-width: ${guideWidth * mobileWidthRatio}px)`);
+// CSSと同じ条件で、共用の案内文をダイアログとPC用の表示位置の間で移す。
+const mobileView = matchMedia(document.querySelector("#mobile-layout").media);
 
 function updateGuideLayout() {
-  document.body.classList.toggle("is-mobile", mobileView.matches);
   siteGuideSizeDescription.hidden = !mobileView.matches;
   if (mobileView.matches) {
     siteGuideSize.setAttribute("aria-expanded", "false");

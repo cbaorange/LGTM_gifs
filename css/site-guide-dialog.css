@@ -1,12 +1,5 @@
-.site-guide-open,
-.is-mobile .site-guide {
+.site-guide-open {
   display: none;
-}
-
-.is-mobile .site-guide-open {
-  display: flex;
-  margin-left: auto;
-  min-height: 44px;
 }
 
 body:has(#site-guide-dialog[open]) {

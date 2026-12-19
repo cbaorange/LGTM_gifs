@@ -120,9 +120,3 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-.is-mobile .gif-gallery {
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 32px;
-  row-gap: 32px;
-}
