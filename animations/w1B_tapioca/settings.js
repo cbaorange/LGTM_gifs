@@ -28,6 +28,10 @@ const teaAccelerationMs = 700;
 const teaBrakingMs = 700;
 const teaOverflowDistance = 65;
 
+// 最後の水位下降の開始時刻（アニメーション開始からの秒）、下降速度（px/s、正は下向き）。
+const teaDrainStartSeconds = 6;
+const teaDrainSpeed = 400;
+
 // タピオカの沈降速度（px/s）、再上昇終了後の横速度に掛ける倍率。
 const pearlSinkSpeed = 16;
 const pearlDriftRatio = 0.08;
@@ -77,7 +81,7 @@ const dotLightnessDelta = 0.1;
 const dotOpacity = 0.4;
 
 // 水玉の上昇速度（px/s）、最小・最大直径（px）、配置用の乱数シード。
-const dotRiseSpeed = 83;
+const dotRiseSpeed = 85.24431818181818;
 const dotMinDiameter = 24;
 const dotMaxDiameter = 150.15;
 const dotSeed = 17;

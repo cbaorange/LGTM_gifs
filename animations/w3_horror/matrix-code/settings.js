@@ -1,8 +1,8 @@
 // 時間はすべてms。作品にコピーした後も、見た目と動きはここで調整する。
 window.MatrixCode = {
   settings: {
-    seed: 42,
-    duration: 10000, // この時刻までに発生する文字を配置。最後の残像は自然に消える。
+    seed: 43,
+    duration: 20000, // この時刻までに発生する文字を配置。最後の残像は自然に消える。
     fontFamily: 'monospace',
     fontSize: 28.6,
     columnGapRatio: 6 / 22, // 文字サイズに対する列間の余白の比率
@@ -10,13 +10,13 @@ window.MatrixCode = {
 
     // layers で同名の項目を指定すると、そのレイヤーだけ上書きする。
     defaults: {
-      glowColor: '#941c21', // 色は #rrggbb
-      normalColor: '#620b12',
+      glowColor: '#a33840', // 色は #rrggbb
+      normalColor: '#571b2d',
       glowDuration: 150,
       holdDuration: 420,
       fadeDuration: 950,
       scale: 1,
-      atmosphereColor: '#bea794',
+      atmosphereColor: '#b5a081',
       atmosphereAmount: 0, // 0〜1
       glowReduction: 0,    // 0〜1
       stepDuration: 165,   // 1文字ごとの発生間隔

@@ -13,8 +13,43 @@ body.gif-workspace {
 .tea {
   position: absolute;
   inset: 0;
-  animation: tea-rise var(--tea-rise-duration) both;
+  animation: tea-rise var(--tea-rise-duration) both,
+    tea-drain var(--tea-drain-duration) linear var(--tea-drain-delay) forwards;
 }
+
+@keyframes tea-drain {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--tea-drain-distance)); }
+}
+
+.draining-objects,
+.liquid-details {
+  position: absolute;
+  inset: 0;
+}
+
+.draining-objects {
+  animation: tea-drain var(--tea-drain-duration) linear var(--tea-drain-delay) forwards;
+}
+
+@property --mask-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.liquid-details {
+  mask-image: var(--wave-mask);
+  mask-repeat: no-repeat;
+  mask-position: var(--mask-x) var(--mask-start-y);
+  animation: mask-wave var(--wave-period) linear infinite;
+}
+
+@keyframes mask-wave {
+  from { --mask-x: var(--wave-from); }
+  to { --mask-x: var(--wave-to); }
+}
+
 
 .tea--back {
   color: var(--back-tea-color);
@@ -113,11 +148,16 @@ body.gif-workspace {
 /* 上昇完了後に波の谷のアンチエイリアスから奥の色が透けるのを防ぐ。 */
 .tea--front .wave {
   animation: wave-travel var(--wave-period) linear infinite,
-    fill-surface 0s var(--tea-rise-duration) forwards;
+    fill-surface 0s var(--tea-rise-duration) forwards,
+    clear-surface 0s var(--tea-drain-delay) forwards;
 }
 
 @keyframes fill-surface {
   to { background-color: var(--front-tea-color); }
+}
+
+@keyframes clear-surface {
+  to { background-color: transparent; }
 }
 
 .pearl::after {

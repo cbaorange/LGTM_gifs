@@ -62,6 +62,7 @@ const teaRiseMs = secondRiseDelayMs + secondRiseMs;
 const firstPeakY = sceneHeight - teaFirstRiseDistance;
 const secondStartY = firstPeakY + teaFirstFallDistance;
 const finalTeaY = -2 * waveAmplitude - teaOverflowDistance;
+const teaDrainDistance = sceneHeight - finalTeaY;
 const secondRiseDistance = secondStartY - finalTeaY;
 const accelerationDistance = secondRiseDistance * teaAccelerationMs / secondRiseMs;
 
@@ -70,6 +71,9 @@ setProperties(field, {
   "--rise-delay": `${secondRiseDelayMs}ms`,
   "--rise-duration": `${secondRiseMs}ms`,
   "--sink-delay": `${teaRiseMs}ms`,
+  "--tea-drain-delay": `${teaDrainStartSeconds}s`,
+  "--tea-drain-duration": `${teaDrainDistance / teaDrainSpeed}s`,
+  "--tea-drain-distance": `${teaDrainDistance}px`,
   "--wave-period": `${waveLength / waveSpeed}s`,
 });
 
@@ -85,6 +89,15 @@ setProperties(frontWave, {
 });
 document.querySelector(".tea--back").append(backWave);
 document.querySelector(".tea--front").append(frontWave);
+
+// 水玉と泡のマスクを最上部に固定し、波の横移動だけに合わせる。
+const waveMask = new XMLSerializer().serializeToString(frontWave);
+setProperties(document.querySelector(".liquid-details"), {
+  "--wave-mask": `url("data:image/svg+xml,${encodeURIComponent(waveMask.replace("<path ", '<path fill="black" '))}")`,
+  "--wave-from": `${-frontWavePhase * waveLength}px`,
+  "--wave-to": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--mask-start-y": `${finalTeaY}px`,
+});
 
 motionRules.textContent = `
   @keyframes tea-rise {

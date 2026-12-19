@@ -68,6 +68,10 @@
   --gif-overlay-text: "COPIED!";
 }
 
+.gif-gallery-item[data-copy-state="copied"] .gif-gallery-image::after {
+  font-size: calc(var(--gif-overlay-font-size) * 1.5);
+}
+
 .gif-gallery-item[data-copy-state="failed"] {
   --gif-overlay-text: "コピー失敗";
 }
@@ -81,6 +85,15 @@
   .gif-gallery-item:hover .gif-gallery-image::after {
     opacity: 1;
   }
+}
+
+.gif-gallery-item[data-copy-dismissing] .gif-gallery-image::after {
+  animation: gif-copy-dismiss var(--gif-overlay-duration) ease forwards;
+}
+
+@keyframes gif-copy-dismiss {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

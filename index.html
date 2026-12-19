@@ -7,6 +7,7 @@
   <title>チーム開発で活きる！LGTM画像</title>
   <link rel="stylesheet" href="./css/style.css">
   <script src="./mascot.js" defer></script>
+  <script src="./settings.js" defer></script>
   <script src="./gif-gallery.js" defer></script>
   <script src="./site-guide.js" defer></script>
 </head>
@@ -65,10 +66,11 @@
       </div>
     </section>
     <p id="site-guide-size-description" class="site-guide-size-description site-guide-body" hidden>
-      スクリーンショットなら<br>およそ1枚ぶんです。<br>
+      およそスクショ1枚分<br>一覧の表示はさらに軽量です<br>(合計？？MB)
     </p>
   </div>
 
+  <!--アクセシビリティ-->
   <span id="gif-copy-description" hidden>GIF画像をMarkdown形式でクリップボードにコピー</span>
   <div id="gif-copy-status" class="gif-gallery-status" role="status" aria-atomic="true"></div>
 
@@ -76,10 +78,17 @@
     <!--おすすめ-->
 
     <!--新着gif挿入箇所-->
+    <!-- w3_horror -->
+    <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
+      <span class="gif-gallery-image">
+        <img src="./images/previews/w3_horror.gif" data-copy-src="./images/gifs/w3_horror.gif" alt="血飛沫とLGTMの文字が現れ、古いテレビ風の文字列が降り注ぐホラー演出" width="253" height="77">
+      </span>
+      <span class="gif-gallery-title">■ ホラー</span>
+    </button>
     <!-- w1B_tapioca -->
     <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
       <span class="gif-gallery-image">
-        <img src="./images/gifs/w1B_tapioca.gif" alt="ミルクティーが画面を満たし、タピオカとLGTMの文字が浮かび上がる。水玉と気泡が上昇する" width="858" height="260">
+        <img src="./images/previews/w1B_tapioca.gif" data-copy-src="./images/gifs/w1B_tapioca.gif" alt="ミルクティーが画面を満たし、タピオカとLGTMの文字が浮かび上がる。水玉と気泡が上昇する" width="363" height="110">
       </span>
       <span class="gif-gallery-title">■ タピオカ</span>
     </button>
@@ -87,7 +96,7 @@
     <!-- w4B_winter_night_sky -->
     <button type="button" class="gif-gallery-item" aria-describedby="gif-copy-description">
       <span class="gif-gallery-image">
-        <img src="./images/gifs/w4B_winter_night_sky.gif" alt="冬の星空にLGTMの文字が浮かび上がるアニメーション" width="957" height="290">
+        <img src="./images/previews/w4B_winter_night_sky.gif" data-copy-src="./images/gifs/w4B_winter_night_sky.gif" alt="冬の星空にLGTMの文字が浮かび上がるアニメーション" width="479" height="145">
       </span>
       <span class="gif-gallery-title">■ 冬の星空</span>
     </button>

@@ -3,7 +3,7 @@
   "height": 260,
   "fps": 20,
   "startMs": 0,
-  "endMs": 6500,
+  "endMs": 8800,
   "maxColors": 128,
   "dither": "none"
 }
