@@ -12,7 +12,7 @@
 .site-guide-inline {
   display: grid;
   grid-column: 1 / -1;
-  /* subgrid 非対応でも、区切り線を横並びにして間隔を測れるようにする。 */
+  /* subgrid 非対応でも親と同じ列幅と間隔で横に並べる。 */
   grid-template-columns: inherit;
   column-gap: inherit;
   grid-template-columns: subgrid;

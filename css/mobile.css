@@ -1,0 +1,15 @@
+.site-guide {
+  display: none;
+}
+
+.site-guide-open {
+  display: flex;
+  margin-left: auto;
+  min-height: 44px;
+}
+
+.gif-gallery {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 32px;
+  row-gap: 32px;
+}
