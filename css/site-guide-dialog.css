@@ -1,0 +1,90 @@
+.site-guide-open,
+.is-mobile .site-guide {
+  display: none;
+}
+
+.is-mobile .site-guide-open {
+  display: flex;
+  margin-left: auto;
+  min-height: 44px;
+}
+
+body:has(#site-guide-dialog[open]) {
+  overflow: hidden;
+}
+
+#site-guide-dialog {
+  box-sizing: border-box;
+  width: min(340px, 90vw);
+  max-height: 90dvh;
+  padding: 12px 28px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-white);
+  color: var(--color-text-black);
+  overscroll-behavior: contain;
+}
+
+#site-guide-dialog::backdrop {
+  background: rgb(0 0 0 / 0.42);
+}
+
+#site-guide-dialog form {
+  position: sticky;
+  top: 0;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  margin-right: -16px;
+}
+
+.site-guide-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+#site-guide-dialog .site-guide-inline {
+  display: block;
+}
+
+#site-guide-dialog .site-guide-title {
+  margin-block: 0 8px;
+  font-size: 24px;
+}
+
+#site-guide-dialog .site-guide-partition {
+  height: 1px;
+  transform: none;
+}
+
+#site-guide-dialog .site-guide-size {
+  display: none;
+}
+
+#site-guide-dialog .site-guide-size-label {
+  display: block;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-gray);
+}
+
+#site-guide-dialog .site-guide-size-description {
+  position: static;
+  width: auto;
+  padding: 0;
+  margin-top: 4px;
+  background: none;
+  font-size: 12px;
+  color: #787878;
+}
+
+#site-guide-dialog .site-guide-size-description::before {
+  content: none;
+}

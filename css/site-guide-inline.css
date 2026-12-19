@@ -45,6 +45,7 @@
   display: flex;
 }
 
+.site-guide-open,
 .site-guide-size {
   --site-guide-size-color: var(--color-text-gray);
   color: var(--site-guide-size-color);
@@ -85,6 +86,7 @@
   color: var(--color-white);
 }
 
+.site-guide-open:is(:hover, :focus-visible),
 .site-guide-size:is(:hover, :focus-visible) {
   --site-guide-size-color: var(--color-text-gray-light);
 }
