@@ -31,6 +31,9 @@
       <span class="subtitle">チーム開発で活きる！</span>
       <span class="title">LGTM画像</span>
     </h1>
+    <button type="button" class="site-guide-open site-guide-body" aria-haspopup="dialog" aria-controls="site-guide-dialog">
+      <span class="site-guide-size-label">使い方</span>
+    </button>
   </header>
   <div class="mascot-return-area" aria-hidden="true"></div>
 
@@ -69,6 +72,12 @@
       およそスクショ1枚分<br>一覧の表示はさらに軽量です<br>(合計3.6MB)
     </p>
   </div>
+
+  <dialog id="site-guide-dialog" closedby="any" aria-label="使い方・こだわり・作った人">
+    <form method="dialog">
+      <button class="site-guide-close" aria-label="閉じる" autofocus>×</button>
+    </form>
+  </dialog>
 
   <!--アクセシビリティ-->
   <span id="gif-copy-description" hidden>GIF画像をMarkdown形式でクリップボードにコピー</span>

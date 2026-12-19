@@ -1,5 +1,5 @@
 .header {
-  width: 100%;
+  box-sizing: border-box;
   height: 70px;
   padding-inline: 20px;
   gap: 15px;
