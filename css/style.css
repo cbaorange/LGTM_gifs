@@ -1,8 +1,8 @@
-@import url("./header.css");
-@import url("./site-guide-inline.css");
-@import url("./site-guide-dialog.css");
+@import url("./header.css?v=2");
+@import url("./site-guide-inline.css?v=2");
+@import url("./site-guide-dialog.css?v=2");
 @import url("./mascot.css");
-@import url("./gif-gallery.css");
+@import url("./gif-gallery.css?v=2");
 
 :root {
   --color-white: #f0f0f0;

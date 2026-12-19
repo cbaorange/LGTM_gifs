@@ -16,7 +16,8 @@ const guideOpen = document.querySelector(".site-guide-open");
 // 横並びのうちに線の内側を測り、縦並びに変わっても同じ境界を使う。
 const [leftLine, rightLine] = siteGuide.querySelectorAll(".site-guide-partition");
 const guideWidth = rightLine.getBoundingClientRect().left - leftLine.getBoundingClientRect().right;
-const mobileView = matchMedia(`(width < ${guideWidth * mobileWidthRatio}px)`);
+// 範囲構文に対応していないブラウザでも境界値ちょうどはPC表示にする。
+const mobileView = matchMedia(`not all and (min-width: ${guideWidth * mobileWidthRatio}px)`);
 
 function updateGuideLayout() {
   document.body.classList.toggle("is-mobile", mobileView.matches);
