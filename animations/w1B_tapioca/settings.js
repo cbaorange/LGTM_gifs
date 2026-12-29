@@ -39,11 +39,11 @@ const pearlDriftRatio = 0.08;
 // 各粒の初期中心座標（px）、横初速（px/s、正は右向き）。
 // 直径、輪郭ぼかし距離（px）、全体の不透明度（0〜1）。
 const pearls = [
-  { x: 76, y: 682, horizontalSpeed: 142, diameter: 140, edgeBlur: 8, opacity: 0.95 },
-  { x: 504, y: 825, horizontalSpeed: -90, diameter: 104, edgeBlur: 7, opacity: 0.84 },
-  { x: 1010, y: 710, horizontalSpeed: -79, diameter: 71, edgeBlur: 6, opacity: 0.78 },
-  { x: 1210, y: 765, horizontalSpeed: 112, diameter: 119, edgeBlur: 8, opacity: 0.91 },
-  { x: 1896, y: 971, horizontalSpeed: -121, diameter: 154, edgeBlur: 10, opacity: 0.96 },
+  { x: 76, y: 682, horizontalSpeed: 142, diameter: 140, edgeBlur: 8, opacity: 0.92 },
+  { x: 504, y: 825, horizontalSpeed: -88, diameter: 104, edgeBlur: 7, opacity: 0.84 },
+  { x: 1010, y: 710, horizontalSpeed: -77, diameter: 71, edgeBlur: 7, opacity: 0.7 },
+  { x: 1210, y: 765, horizontalSpeed: 112, diameter: 119, edgeBlur: 8, opacity: 0.88 },
+  { x: 1626, y: 971, horizontalSpeed: 135, diameter: 154, edgeBlur: 8, opacity: 0.96 },
 ];
 
 // タピオカのグラデーション開始半径（直径を1とする0〜0.5）。

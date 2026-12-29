@@ -80,12 +80,12 @@ setProperties(field, {
 const backWave = makeWave();
 const frontWave = backWave.cloneNode(true);
 setProperties(backWave, {
-  "--wave-from": `${-(backWavePhase + 1) * waveLength}px`,
-  "--wave-to": `${-backWavePhase * waveLength}px`,
+  "--wave-from": `${-backWavePhase * waveLength}px`,
+  "--wave-to": `${-(backWavePhase + 1) * waveLength}px`,
 });
 setProperties(frontWave, {
-  "--wave-from": `${-frontWavePhase * waveLength}px`,
-  "--wave-to": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-from": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-to": `${-frontWavePhase * waveLength}px`,
 });
 document.querySelector(".tea--back").append(backWave);
 document.querySelector(".tea--front").append(frontWave);
@@ -94,8 +94,8 @@ document.querySelector(".tea--front").append(frontWave);
 const waveMask = new XMLSerializer().serializeToString(frontWave);
 setProperties(document.querySelector(".liquid-details"), {
   "--wave-mask": `url("data:image/svg+xml,${encodeURIComponent(waveMask.replace("<path ", '<path fill="black" '))}")`,
-  "--wave-from": `${-frontWavePhase * waveLength}px`,
-  "--wave-to": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-from": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-to": `${-frontWavePhase * waveLength}px`,
   "--mask-start-y": `${finalTeaY}px`,
 });
 
