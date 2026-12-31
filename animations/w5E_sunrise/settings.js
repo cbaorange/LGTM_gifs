@@ -5,12 +5,12 @@ const fadeMs = 960;
 
 // 夜と朝の空の色。夜の山に重ねる夜空の不透明度（0〜1）。
 const night = '#0b1a39';
-const morning = '#8b8371';
+const morning = '#a09782';
 const shade = 0.78;
 
 // LGTMの到達色、到達時を1とした開始時の明度・彩度の倍率、線幅（px）、原寸に対する倍率。
 const ink = '#ee5741';
-const initialInkLightness = 0.7225;
+const initialInkLightness = 0.65025;
 const initialInkSaturation = 0.85;
 const weight = 24;
 const scale = 1;
@@ -23,8 +23,8 @@ const thickness = 13;
 
 // 雲ごとの横線とつなぎの形（SVG座標、左上から右・下が正）、横移動量（px、正は右）。
 const banks = [
-  {d:'M128 170H259 M187 170V196 M67 196H288', dx:-78},
-  {d:'M680 187H811 M765 187V213 M731 213H881', dx:62},
+  {d:'M104 170H235 M163 170V196 M43 196H264', dx:-78},
+  {d:'M666 187H797 M751 187V213 M717 213H867', dx:62},
 ];
 
 // 富士山と左右の森の共通色相（度、0〜360）、各元色を1とした彩度の倍率。
