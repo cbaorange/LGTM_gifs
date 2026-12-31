@@ -31,11 +31,11 @@ const banks = [
 const landscapeHue = 190.13;
 const landscapeSaturation = 0.9;
 
-// 富士山の元色と外周、雪の色と雪までの境界を含む領域（SVG座標、右下が正）。
+// 富士山の元色と外周、雪の色、雪の境界より下の山肌（SVG座標、右下が正）。
 const mountainBase = '#377784';
 const mountainOutline = 'M42 300Q335 278 459 214H531Q655 278 948 300Z';
 const snowColor = '#fff7df';
-const snowField = 'M300 180H690V262L546 238L558 253L513 240L491 263L474 239L428 254L442 238L300 262Z';
+const bareSlope = 'M0 262H300L442 238L428 254L474 239L491 263L513 240L558 253L546 238L690 262H990V300H0Z';
 
 // 奥と手前の森の元色と輪郭（SVG座標、右下が正）。
 const forests = [

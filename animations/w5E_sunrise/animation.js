@@ -67,13 +67,14 @@ function landscapeColor(base) {
   return `hsl(from ${base} ${landscapeHue} calc(s * ${landscapeSaturation}) l)`;
 }
 
-// 山肌と雪を一緒に切り抜き、稜線の縁に山肌の色が残らないようにする。
-const ridge = draw('clipPath', {id: 'ridge'}, draw('defs'));
-draw('path', {d: mountainOutline}, ridge);
+// 雪の境界で青い塗りを止め、二色を合わせてから一度だけ稜線を描く。
+const mountainPaint = draw('pattern', {
+  id: 'mountain-paint', patternUnits: 'userSpaceOnUse', width, height
+}, draw('defs'));
+draw('rect', {width, height, fill: snowColor}, mountainPaint);
+draw('path', {d: bareSlope, fill: landscapeColor(mountainBase)}, mountainPaint);
 const ground = draw('g');
-const mountain = draw('g', {'clip-path': 'url(#ridge)'}, ground);
-draw('rect', {width, height, fill: landscapeColor(mountainBase)}, mountain);
-draw('path', {d: snowField, fill: snowColor}, mountain);
+draw('path', {d: mountainOutline, fill: 'url(#mountain-paint)'}, ground);
 for (const {base, d} of forests) {
   draw('path', {fill: landscapeColor(base), d}, ground);
 }
