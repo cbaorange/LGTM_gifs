@@ -1,0 +1,4 @@
+body { margin: 0; }
+.shared-field { width: 100%; aspect-ratio: 990 / 300; overflow: hidden; }
+svg { display: block; width: 100%; }
+path { stroke-linecap: round; stroke-linejoin: round; }

@@ -15,6 +15,9 @@ export async function settingsFor(workspace, format) {
     throw new Error('capture.json: expected 0 <= startMs < endMs.');
   }
   if (format === 'webp') return { width, height, fps, startMs, endMs };
+  if ('perFramePalette' in settings && typeof settings.perFramePalette !== 'boolean') {
+    throw new Error('capture.json: perFramePalette must be a boolean.');
+  }
   if (!Number.isInteger(maxColors) || maxColors < 2 || maxColors > 256) {
     throw new Error('capture.json: maxColors must be an integer from 2 to 256.');
   }
