@@ -1,0 +1,10 @@
+{
+  "width": 759,
+  "height": 230,
+  "fps": 20,
+  "startMs": 0,
+  "endMs": 10560,
+  "maxColors": 256,
+  "perFramePalette": true,
+  "dither": "none"
+}

@@ -5,10 +5,13 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { captureFrames, expectedFrameCount, settingsFor } from './capture-frames.mjs';
 
-function encodeGif(directory, output, { width, height, fps, maxColors, dither }) {
+function encodeGif(directory, output, { width, height, fps, maxColors, dither, perFramePalette = false }) {
+  // 同じフレームから作ったパレットをそのフレームだけに適用する。
+  const paletteMode = perFramePalette ? ':stats_mode=single' : '';
+  const refresh = perFramePalette ? ':new=1' : '';
   const filter = `scale=${width}:${height}:flags=lanczos,split[frames][colors];` +
-    `[colors]palettegen=max_colors=${maxColors}[palette];` +
-    `[frames][palette]paletteuse=dither=${dither === 'none' ? 0 : dither}`;
+    `[colors]palettegen=max_colors=${maxColors}${paletteMode}[palette];` +
+    `[frames][palette]paletteuse=dither=${dither === 'none' ? 0 : dither}${refresh}`;
   execFileSync('ffmpeg', [
     '-nostdin', '-loglevel', 'error', '-framerate', String(fps), '-start_number', '0',
     '-i', join(directory, 'frame-%08d.png'), '-filter_complex', filter, '-loop', '0', output,
