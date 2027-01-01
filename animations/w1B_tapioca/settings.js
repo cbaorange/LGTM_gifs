@@ -34,17 +34,48 @@ const teaDrainSpeed = 400;
 
 // タピオカの沈降速度（px/s）、再上昇終了後の横速度に掛ける倍率。
 const pearlSinkSpeed = 16;
-const pearlDriftRatio = 0.08;
+const pearlDriftRatio = 0.2;
 
-// 各粒の初期中心座標（px）、横初速（px/s、正は右向き）。
-// 直径、輪郭ぼかし距離（px）、全体の不透明度（0〜1）。
+// 渦の手前端・奥端での横初速（px/s）、手前・奥の直径（px）、手前・奥の不透明度（0〜1）。
+const frontEdgeSpeed = 150;
+const backEdgeSpeed = 85;
+const frontDiameter = 140;
+const backDiameter = 90;
+const frontOpacity = 0.92;
+const backOpacity = 0.7;
+
+// 渦の中心の奥行き（0より大きく1未満、手前端が0、奥端が1）。
+const vortexCenterDepth = 0.5;
+
+// 液体の透明感の補正（-1〜1）。0で基準の奥端不透明度を使う。
+// -1で奥端の粒が消え、1で手前端と同じ濃さになる。
+const liquidClarityAdjustment = 0;
+const farOpacity = backOpacity + liquidClarityAdjustment *
+  (liquidClarityAdjustment < 0 ? backOpacity : frontOpacity - backOpacity);
+
+// 各粒の初期中心座標（px）、奥行き（0〜1、正は奥向き）、
+// 横移動の向き（1は右、-1は左）、輪郭ぼかし距離（px）。
 const pearls = [
-  { x: 76, y: 682, horizontalSpeed: 142, diameter: 140, edgeBlur: 8, opacity: 0.92 },
-  { x: 504, y: 825, horizontalSpeed: -88, diameter: 104, edgeBlur: 7, opacity: 0.84 },
-  { x: 1010, y: 710, horizontalSpeed: -77, diameter: 71, edgeBlur: 7, opacity: 0.7 },
-  { x: 1210, y: 765, horizontalSpeed: 112, diameter: 119, edgeBlur: 8, opacity: 0.88 },
-  { x: 1626, y: 971, horizontalSpeed: 135, diameter: 154, edgeBlur: 8, opacity: 0.96 },
-];
+  { x: 76, y: 699, depth: 0, direction: 1, edgeBlur: 8 },
+  { x: 504, y: 860, depth: 0.93, direction: -1, edgeBlur: 7 },
+  { x: 1010, y: 795, depth: 1, direction: -1, edgeBlur: 7 },
+  { x: 1210, y: 730, depth: 0.29, direction: 1, edgeBlur: 8 },
+  { x: 1826, y: 971, depth: 0.86, direction: -1, edgeBlur: 7.5 },
+].map(resolvePearlDepth);
+
+// 直径と不透明度は両端を結ぶ直線、速さは中心から各端までの距離比で求める。
+function resolvePearlDepth(pearl) {
+  const { depth, direction } = pearl;
+  const isBack = depth > vortexCenterDepth;
+  const edgeSpeed = isBack ? backEdgeSpeed : frontEdgeSpeed;
+  const radius = isBack ? 1 - vortexCenterDepth : vortexCenterDepth;
+  const distanceRatio = Math.abs(depth - vortexCenterDepth) / radius;
+  const horizontalSpeed = direction * edgeSpeed * distanceRatio;
+  const driftSpeed = horizontalSpeed * pearlDriftRatio;
+  const diameter = frontDiameter + (backDiameter - frontDiameter) * depth;
+  const opacity = frontOpacity + (farOpacity - frontOpacity) * depth;
+  return { ...pearl, horizontalSpeed, driftSpeed, diameter, opacity };
+}
 
 // タピオカのグラデーション開始半径（直径を1とする0〜0.5）。
 const pearlGradientRadiusRatio = 0.5;

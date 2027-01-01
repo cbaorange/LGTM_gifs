@@ -141,13 +141,13 @@ setProperties(pearlContainer, {
   "--pearl-center-color": `hsl(from ${tapiocaColor} h calc(s * ${pearlCenterSaturationRatio}) calc(l * ${pearlCenterLightnessRatio}))`,
 });
 
-for (const { x, y, horizontalSpeed, diameter, edgeBlur, opacity } of pearls) {
+for (const { x, y, diameter, edgeBlur, opacity, horizontalSpeed, driftSpeed } of pearls) {
   const motion = document.createElement("div");
   const pearl = document.createElement("div");
-  const glideDistance = horizontalSpeed * (1 + pearlDriftRatio) / 2 * secondRiseMs / 1000;
+  const glideDistance = (horizontalSpeed + driftSpeed) / 2 * secondRiseMs / 1000;
   const sinkDistance = sceneHeight + diameter / 2 - y + secondRiseDistance;
   const sinkDuration = sinkDistance / pearlSinkSpeed;
-  const driftDistance = horizontalSpeed * pearlDriftRatio * sinkDuration;
+  const driftDistance = driftSpeed * sinkDuration;
 
   motion.className = "pearl-motion";
   pearl.className = "pearl";
