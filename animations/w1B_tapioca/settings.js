@@ -42,7 +42,7 @@ const backEdgeSpeed = 85;
 const frontDiameter = 140;
 const backDiameter = 90;
 const frontOpacity = 0.92;
-const backOpacity = 0.7;
+const backOpacity = 0.81;
 
 // 渦の中心の奥行き（0より大きく1未満、手前端が0、奥端が1）。
 const vortexCenterDepth = 0.5;
@@ -57,10 +57,10 @@ const farOpacity = backOpacity + liquidClarityAdjustment *
 // 横移動の向き（1は右、-1は左）、輪郭ぼかし距離（px）。
 const pearls = [
   { x: 76, y: 699, depth: 0, direction: 1, edgeBlur: 8 },
-  { x: 504, y: 860, depth: 0.93, direction: -1, edgeBlur: 7 },
+  { x: 504, y: 906.75, depth: 0.93, direction: -1, edgeBlur: 7 },
   { x: 1010, y: 795, depth: 1, direction: -1, edgeBlur: 7 },
   { x: 1210, y: 730, depth: 0.29, direction: 1, edgeBlur: 8 },
-  { x: 1826, y: 971, depth: 0.86, direction: -1, edgeBlur: 7.5 },
+  { x: 1826, y: 1019.5, depth: 0.86, direction: -1, edgeBlur: 7.5 },
 ].map(resolvePearlDepth);
 
 // 直径と不透明度は両端を結ぶ直線、速さは中心から各端までの距離比で求める。
