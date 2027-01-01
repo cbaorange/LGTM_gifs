@@ -6,7 +6,7 @@ const sceneHeight = 600;
 const backgroundColor = "#FFF7E6";
 const backTeaColor = "#FAE4C2";
 const frontTeaColor = "#E8BC8E";
-const tapiocaColor = "#593426";
+const tapiocaColor = "#643F2E";
 
 // 2層で共通の波の振幅（px）、波長（px）、横方向の速さ（px/s）。
 const waveAmplitude = 38;
@@ -41,39 +41,54 @@ const frontEdgeSpeed = 150;
 const backEdgeSpeed = 85;
 const frontDiameter = 140;
 const backDiameter = 90;
-const frontOpacity = 0.92;
-const backOpacity = 0.81;
+const frontOpacity = 1;
+const backOpacity = 0.6795;
 
 // 渦の中心の奥行き（0より大きく1未満、手前端が0、奥端が1）。
-const vortexCenterDepth = 0.5;
+const vortexCenterDepth = 0.4;
 
 // 液体の透明感の補正（-1〜1）。0で基準の奥端不透明度を使う。
 // -1で奥端の粒が消え、1で手前端と同じ濃さになる。
-const liquidClarityAdjustment = 0;
+const liquidClarityAdjustment = 0.19;
 const farOpacity = backOpacity + liquidClarityAdjustment *
   (liquidClarityAdjustment < 0 ? backOpacity : frontOpacity - backOpacity);
 
-// 各粒の初期中心座標（px）、奥行き（0〜1、正は奥向き）、
+// 左右端・中央の不透明度倍率（0以上、1で奥行きによる基準値と同じ）。
+// ③と⑤が位置補正導入前と同じ濃さになるよう、両端と中央の倍率を逆算。
+const cupEdgeOpacityScale = 1.1779942062493793;
+const cupCenterOpacityScale = 0.9999636672365578;
+
+// 初期中心X（px）での円の弦の長さを、中央の長さを1として求める。
+function cupOpacityScale(x) {
+  const offset = 2 * x / sceneWidth - 1;
+  const thickness = Math.sqrt(Math.max(0, 1 - offset * offset));
+  return cupEdgeOpacityScale + (cupCenterOpacityScale - cupEdgeOpacityScale) * thickness;
+}
+
+// 各粒の初期中心座標（px）、奥行き（0が手前、1が奥の基準、1を超えるとさらに奥）、
 // 横移動の向き（1は右、-1は左）、輪郭ぼかし距離（px）。
+// 直径倍率（正の数、奥行きから求めた直径を1とし、省略時は1）。
 const pearls = [
   { x: 76, y: 699, depth: 0, direction: 1, edgeBlur: 8 },
-  { x: 504, y: 906.75, depth: 0.93, direction: -1, edgeBlur: 7 },
-  { x: 1010, y: 795, depth: 1, direction: -1, edgeBlur: 7 },
-  { x: 1210, y: 730, depth: 0.29, direction: 1, edgeBlur: 8 },
-  { x: 1826, y: 1019.5, depth: 0.86, direction: -1, edgeBlur: 7.5 },
+  { x: 504, y: 906.75, depth: 0.8588235294117647, direction: -1, edgeBlur: 7 },
+  { x: 1010, y: 795, depth: 1, direction: -1, edgeBlur: 7, diameterScale: 0.9 },
+  { x: 1210, y: 730, depth: 0.248, direction: 1, edgeBlur: 8, diameterScale: 0.95 },
+  { x: 1826, y: 1019.5, depth: 0.7941176470588236, direction: -1, edgeBlur: 7.5 },
 ].map(resolvePearlDepth);
 
-// 直径と不透明度は両端を結ぶ直線、速さは中心から各端までの距離比で求める。
+// 直径と基準不透明度は奥行きに沿って直線的に変え、速さは渦の中心からの距離で求める。
 function resolvePearlDepth(pearl) {
-  const { depth, direction } = pearl;
+  const { depth, direction, diameterScale = 1 } = pearl;
   const isBack = depth > vortexCenterDepth;
   const edgeSpeed = isBack ? backEdgeSpeed : frontEdgeSpeed;
   const radius = isBack ? 1 - vortexCenterDepth : vortexCenterDepth;
-  const distanceRatio = Math.abs(depth - vortexCenterDepth) / radius;
+  // 奥行きが1を超えても横初速は奥端の速さを上限とする。
+  const distanceRatio = Math.min(1, Math.abs(depth - vortexCenterDepth) / radius);
   const horizontalSpeed = direction * edgeSpeed * distanceRatio;
   const driftSpeed = horizontalSpeed * pearlDriftRatio;
-  const diameter = frontDiameter + (backDiameter - frontDiameter) * depth;
-  const opacity = frontOpacity + (farOpacity - frontOpacity) * depth;
+  const diameter = (frontDiameter + (backDiameter - frontDiameter) * depth) * diameterScale;
+  const depthOpacity = Math.max(0, frontOpacity + (farOpacity - frontOpacity) * depth);
+  const opacity = depthOpacity * cupOpacityScale(pearl.x);
   return { ...pearl, horizontalSpeed, driftSpeed, diameter, opacity };
 }
 
@@ -81,10 +96,10 @@ function resolvePearlDepth(pearl) {
 const pearlGradientRadiusRatio = 0.5;
 
 // 中心の明度・彩度倍率（外側のタピオカ色を1とする）。
-// 現在の tapiocaColor での最大値は明度 510/127（約4.015748）、彩度 127/51（約2.490196）。
+// 現在の tapiocaColor での最大値は明度 510/146（約3.493151）、彩度 146/54（約2.703704）。
 // 色を変更したら最大値を再計算する。最大値以上の指定を受けた場合は変更を中断する。
-const pearlCenterLightnessRatio = 0.8;
-const pearlCenterSaturationRatio = 1.2;
+const pearlCenterLightnessRatio = 0.845;
+const pearlCenterSaturationRatio = 1.145;
 
 // 文字サイズ・縁取り幅・文字間隔・初期中心Y（px）とフォント。
 const titleSize = 302;
