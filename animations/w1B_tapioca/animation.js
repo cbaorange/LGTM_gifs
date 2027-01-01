@@ -80,12 +80,12 @@ setProperties(field, {
 const backWave = makeWave();
 const frontWave = backWave.cloneNode(true);
 setProperties(backWave, {
-  "--wave-from": `${-(backWavePhase + 1) * waveLength}px`,
-  "--wave-to": `${-backWavePhase * waveLength}px`,
+  "--wave-from": `${-backWavePhase * waveLength}px`,
+  "--wave-to": `${-(backWavePhase + 1) * waveLength}px`,
 });
 setProperties(frontWave, {
-  "--wave-from": `${-frontWavePhase * waveLength}px`,
-  "--wave-to": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-from": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-to": `${-frontWavePhase * waveLength}px`,
 });
 document.querySelector(".tea--back").append(backWave);
 document.querySelector(".tea--front").append(frontWave);
@@ -94,8 +94,8 @@ document.querySelector(".tea--front").append(frontWave);
 const waveMask = new XMLSerializer().serializeToString(frontWave);
 setProperties(document.querySelector(".liquid-details"), {
   "--wave-mask": `url("data:image/svg+xml,${encodeURIComponent(waveMask.replace("<path ", '<path fill="black" '))}")`,
-  "--wave-from": `${-frontWavePhase * waveLength}px`,
-  "--wave-to": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-from": `${-(frontWavePhase + 1) * waveLength}px`,
+  "--wave-to": `${-frontWavePhase * waveLength}px`,
   "--mask-start-y": `${finalTeaY}px`,
 });
 
@@ -141,13 +141,13 @@ setProperties(pearlContainer, {
   "--pearl-center-color": `hsl(from ${tapiocaColor} h calc(s * ${pearlCenterSaturationRatio}) calc(l * ${pearlCenterLightnessRatio}))`,
 });
 
-for (const { x, y, horizontalSpeed, diameter, edgeBlur, opacity } of pearls) {
+for (const { x, y, diameter, edgeBlur, opacity, horizontalSpeed, driftSpeed } of pearls) {
   const motion = document.createElement("div");
   const pearl = document.createElement("div");
-  const glideDistance = horizontalSpeed * (1 + pearlDriftRatio) / 2 * secondRiseMs / 1000;
+  const glideDistance = (horizontalSpeed + driftSpeed) / 2 * secondRiseMs / 1000;
   const sinkDistance = sceneHeight + diameter / 2 - y + secondRiseDistance;
   const sinkDuration = sinkDistance / pearlSinkSpeed;
-  const driftDistance = horizontalSpeed * pearlDriftRatio * sinkDuration;
+  const driftDistance = driftSpeed * sinkDuration;
 
   motion.className = "pearl-motion";
   pearl.className = "pearl";
